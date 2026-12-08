@@ -111,6 +111,11 @@
   /* Photos d'ambiance */
   .photo { display: block; width: 100%; border-radius: 20px; object-fit: cover; box-shadow: 0 18px 44px rgba(15,27,45,.18); }
   .photo.bandeau { aspect-ratio: 21 / 8; object-position: center 35%; margin: 0 0 26px; }
+  .photo.bandeau.papiers { margin: 26px 0 30px; object-position: center; }
+  /* Photo + téléphone superposés */
+  .duo { position: relative; padding: 0 40px 210px 0; }
+  .duo .photo { aspect-ratio: 16 / 10; object-position: center; }
+  .duo .tel { position: absolute; right: 0; bottom: 0; width: 170px; max-width: none; margin: 0; }
 
   /* Étapes */
   .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: e; text-align: left; }
@@ -168,6 +173,9 @@
     .ecrans .tel { position: static; width: 250px; margin: 10px auto 0; }
     .douleurs, .etapes { grid-template-columns: 1fr; }
     .photo.bandeau { aspect-ratio: 4 / 3; object-position: 30% center; }
+    .photo.bandeau.papiers { aspect-ratio: 16 / 9; }
+    .duo { padding: 0; }
+    .duo .tel { position: relative; width: 220px; margin: -50px 0 0 auto; right: 10px; }
     .confiance { grid-template-columns: 1fr 1fr; }
     /* Les 6 fonctions défilent de côté au lieu de s'empiler */
     .fonctions { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -22px; padding: 4px 22px 14px; }
@@ -219,6 +227,7 @@
   <div class="conteneur centre">
     <h2>Le plus long dans un garage, ce n'est pas de vendre.</h2>
     <p class="chapo">C'est tout ce qu'il y a autour : retrouver les papiers, remplir les Cerfa, tenir le livre de police, courir après les tickets pour le comptable…</p>
+    <img class="photo bandeau papiers" src="img/photo-paperasse.jpg" srcset="img/photo-paperasse-800.jpg 800w, img/photo-paperasse.jpg 1600w" sizes="(max-width: 920px) 100vw, 1100px" alt="Un bureau couvert de factures, de tickets, de post-it et de clés de voiture" loading="lazy">
     <div class="douleurs">
       <div class="douleur"><div class="ic">📂</div><h3>Des papiers partout</h3><p>Factures, cartes grises, tickets d'essence, bons de commande : chaque fin de mois, il faut tout rassembler pour le comptable.</p></div>
       <div class="douleur"><div class="ic">📞</div><h3>Des clients oubliés</h3><p>Un acheteur cherchait exactement la voiture qui vient d'arriver… mais son numéro est sur un post-it perdu.</p></div>
@@ -285,7 +294,10 @@
           <li>Les papiers manquants apparaissent dans « Aujourd'hui »</li>
         </ul>
       </div>
-      <div class="tel"><img src="img/fiche-mobile.jpg" alt="La fiche d'un véhicule réservé : reste à payer et liste avant de remettre les clés"></div>
+      <div class="duo">
+        <img class="photo" src="img/photo-cles.jpg" srcset="img/photo-cles-800.jpg 800w, img/photo-cles.jpg 1600w" sizes="(max-width: 920px) 100vw, 560px" alt="Un vendeur remet les clés à son client devant la voiture, avec une poignée de main" loading="lazy">
+        <div class="tel"><img src="img/fiche-mobile.jpg" alt="La fiche d'un véhicule réservé : reste à payer et liste avant de remettre les clés"></div>
+      </div>
     </div>
   </div>
 </section>
