@@ -65,10 +65,21 @@
   .centre { text-align: center; } .centre .chapo { margin-left: auto; margin-right: auto; }
   .blanc { background: #fff; }
 
+  /* Icônes au trait (Lucide) */
+  .ic { width: 1.1em; height: 1.1em; vertical-align: -0.18em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .tuile { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: var(--vert-eau-clair); color: var(--vert-eau-fonce); }
+  .tuile .ic { width: 28px; height: 28px; vertical-align: 0; }
+  .douleur .tuile { background: #fdecea; color: #c5221f; }
+  .fonction .tuile { background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); }
+  .point .tuile { margin: 0 auto; width: 64px; height: 64px; border-radius: 18px; }
+  .point .tuile .ic { width: 32px; height: 32px; }
+  .choix h3 .ic { color: #5eead4; }
+  .tarifs-note .ic, .glisser .ic { color: var(--vert-eau-fonce); }
+  .bouton .ic, .mail .ic { margin-right: 4px; }
+
   /* Problème */
   .douleurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: left; }
   .douleur { background: var(--carte); border-radius: 16px; padding: 26px; border: 1px solid var(--bord); }
-  .douleur .ic { font-size: 32px; }
   .douleur h3 { margin: 8px 0 6px; font-size: 21px; }
   .douleur p { margin: 0; color: var(--gris); font-size: 17px; }
 
@@ -78,7 +89,6 @@
   .fonction h3 { margin: 6px 0 10px; font-size: 22px; }
   .fonction ul { margin: 0; padding-left: 20px; color: var(--gris); font-size: 17px; }
   .fonction li { margin: 4px 0; }
-  .fonction .ic { font-size: 32px; }
   .glisser { display: none; color: var(--gris); font-size: 15px; margin: -24px 0 14px; }
 
   /* Zoom produit */
@@ -104,7 +114,6 @@
   /* Confiance */
   .confiance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .point { text-align: center; padding: 10px; }
-  .point .ic { font-size: 38px; }
   .point h3 { margin: 8px 0 6px; font-size: 20px; }
   .point p { margin: 0; color: var(--gris); font-size: 17px; }
 
@@ -195,6 +204,8 @@
 </style>
 </head>
 <body>
+<!-- Icônes : Lucide (https://lucide.dev), licence ISC © Lucide Icons and Contributors -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-phone-missed" viewBox="0 0 24 24"><path d="m16 2 6 6" /><path d="m22 2-6 6" /><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12" /><path d="M4 14h9" /><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-folder-sync" viewBox="0 0 24 24"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v.5" /><path d="M12 10v4h4" /><path d="m12 14 1.535-1.605a5 5 0 0 1 8 1.5" /><path d="M22 22v-4h-4" /><path d="m22 18-1.535 1.605a5 5 0 0 1-8-1.5" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-monitor-smartphone" viewBox="0 0 24 24"><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-move-horizontal" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4" /><path d="M2 12h20" /><path d="m6 8-4 4 4 4" /></symbol></svg>
 
 <header class="haut">
   <div class="conteneur">
@@ -229,9 +240,9 @@
     <p class="chapo">C'est tout ce qu'il y a autour : retrouver les papiers, remplir les Cerfa, tenir le livre de police, courir après les tickets pour le comptable…</p>
     <img class="photo bandeau papiers" src="img/photo-paperasse.jpg" srcset="img/photo-paperasse-800.jpg 800w, img/photo-paperasse.jpg 1600w" sizes="(max-width: 920px) 100vw, 1100px" alt="Un bureau couvert de factures, de tickets, de post-it et de clés de voiture" loading="lazy">
     <div class="douleurs">
-      <div class="douleur"><div class="ic">📂</div><h3>Des papiers partout</h3><p>Factures, cartes grises, tickets d'essence, bons de commande : chaque fin de mois, il faut tout rassembler pour le comptable.</p></div>
-      <div class="douleur"><div class="ic">📞</div><h3>Des clients oubliés</h3><p>Un acheteur cherchait exactement la voiture qui vient d'arriver… mais son numéro est sur un post-it perdu.</p></div>
-      <div class="douleur"><div class="ic">🧮</div><h3>Des marges floues</h3><p>Entre l'essence pour aller chercher la voiture, le péage, les pièces et la dépose taxi, combien a-t-on vraiment gagné ?</p></div>
+      <div class="douleur"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-folder-open"/></svg></div><h3>Des papiers partout</h3><p>Factures, cartes grises, tickets d'essence, bons de commande : chaque fin de mois, il faut tout rassembler pour le comptable.</p></div>
+      <div class="douleur"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-phone-missed"/></svg></div><h3>Des clients oubliés</h3><p>Un acheteur cherchait exactement la voiture qui vient d'arriver… mais son numéro est sur un post-it perdu.</p></div>
+      <div class="douleur"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg></div><h3>Des marges floues</h3><p>Entre l'essence pour aller chercher la voiture, le péage, les pièces et la dépose taxi, combien a-t-on vraiment gagné ?</p></div>
     </div>
   </div>
 </section>
@@ -240,14 +251,14 @@
   <div class="conteneur">
     <h2>Tout ce qu'il faut. <span class="accent">Rien de compliqué.</span></h2>
     <p class="chapo">Cinq onglets, une couleur par sujet, de gros boutons : on s'en sert dès le premier jour, sans formation.</p>
-    <p class="glisser">👉 Faites glisser pour voir les 6 parties</p>
+    <p class="glisser"><svg class="ic" aria-hidden="true"><use href="#i-move-horizontal"/></svg> Faites glisser pour voir les 6 parties</p>
     <div class="fonctions">
-      <div class="fonction" style="--c:#c9a646"><div class="ic">🏠</div><h3>Aujourd'hui</h3><ul><li>Les clients à rappeler, en retard en premier</li><li>Les réservations à finaliser</li><li>Les voitures à préparer, les CT à faire</li><li>Le stock qui dort depuis trop longtemps</li></ul></div>
-      <div class="fonction" style="--c:#2e9b54"><div class="ic">👥</div><h3>Clients</h3><ul><li>Acheteurs, vendeurs, prospects</li><li>Appel ou WhatsApp en un clic</li><li>Rappels et historique des appels</li><li>Import de votre fichier Excel existant</li></ul></div>
-      <div class="fonction" style="--c:#d27a1c"><div class="ic">🚗</div><h3>Véhicules</h3><ul><li>Prix d'achat, frais, coût de revient, marge</li><li>Ex-taxi / VTC : suivi de la dépose</li><li>Les acheteurs intéressés, trouvés tout seuls</li><li>Reprise et acompte, reste à payer</li></ul></div>
-      <div class="fonction" style="--c:#3b6fc4"><div class="ic">📄</div><h3>Documents</h3><ul><li>Bon de commande et facture numérotée</li><li>Cerfa officiels préremplis (cession, achat)</li><li>Aide-mémoire SIV pour ceux qui l'ont</li><li>Livre de police tenu automatiquement</li></ul></div>
-      <div class="fonction" style="--c:#8a5cc0"><div class="ic">💶</div><h3>Compta</h3><ul><li>Ventes, achats, frais par mois ou trimestre</li><li>Notes de frais : essence, repas, loyer…</li><li>TVA sur la marge estimée</li><li>Dossier PDF + Excel pour le comptable</li></ul></div>
-      <div class="fonction" style="--c:#0f1b2d"><div class="ic">🔒</div><h3>Sécurité</h3><ul><li>Données enregistrées sur votre appareil</li><li>Sauvegarde automatique dans votre dossier</li><li>Rappel si vous oubliez de sauvegarder</li><li>À votre nom, avec votre logo</li></ul></div>
+      <div class="fonction" style="--c:#c9a646"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></div><h3>Aujourd'hui</h3><ul><li>Les clients à rappeler, en retard en premier</li><li>Les réservations à finaliser</li><li>Les voitures à préparer, les CT à faire</li><li>Le stock qui dort depuis trop longtemps</li></ul></div>
+      <div class="fonction" style="--c:#2e9b54"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div><h3>Clients</h3><ul><li>Acheteurs, vendeurs, prospects</li><li>Appel ou WhatsApp en un clic</li><li>Rappels et historique des appels</li><li>Import de votre fichier Excel existant</li></ul></div>
+      <div class="fonction" style="--c:#d27a1c"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></div><h3>Véhicules</h3><ul><li>Prix d'achat, frais, coût de revient, marge</li><li>Ex-taxi / VTC : suivi de la dépose</li><li>Les acheteurs intéressés, trouvés tout seuls</li><li>Reprise et acompte, reste à payer</li></ul></div>
+      <div class="fonction" style="--c:#3b6fc4"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></div><h3>Documents</h3><ul><li>Bon de commande et facture numérotée</li><li>Cerfa officiels préremplis (cession, achat)</li><li>Aide-mémoire SIV pour ceux qui l'ont</li><li>Livre de police tenu automatiquement</li></ul></div>
+      <div class="fonction" style="--c:#8a5cc0"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-euro"/></svg></div><h3>Compta</h3><ul><li>Ventes, achats, frais par mois ou trimestre</li><li>Notes de frais : essence, repas, loyer…</li><li>TVA sur la marge estimée</li><li>Dossier PDF + Excel pour le comptable</li></ul></div>
+      <div class="fonction" style="--c:#0f1b2d"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Sécurité</h3><ul><li>Données enregistrées sur votre appareil</li><li>Sauvegarde automatique dans votre dossier</li><li>Rappel si vous oubliez de sauvegarder</li><li>À votre nom, avec votre logo</li></ul></div>
     </div>
   </div>
 </section>
@@ -307,8 +318,8 @@
     <h2 class="centre">Avec ou sans <span class="accent">accès SIV</span></h2>
     <p class="chapo centre" style="margin-left:auto;margin-right:auto">Chaque garage travaille à sa façon. MyGarage Pro s'adapte.</p>
     <div class="deux-choix">
-      <div class="choix"><h3>📄 Pas encore habilité SIV ?</h3><p>Imprimez les Cerfa officiels préremplis, faites-les signer, c'est réglé. Aucune ressaisie.</p></div>
-      <div class="choix"><h3>💻 Vous avez le SIV ?</h3><p>Un aide-mémoire reprend toutes les informations à saisir dans le SIV, et vous gardez le numéro de récépissé et le code de cession dans la fiche du véhicule.</p></div>
+      <div class="choix"><h3><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg> Pas encore habilité SIV ?</h3><p>Imprimez les Cerfa officiels préremplis, faites-les signer, c'est réglé. Aucune ressaisie.</p></div>
+      <div class="choix"><h3><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg> Vous avez le SIV ?</h3><p>Un aide-mémoire reprend toutes les informations à saisir dans le SIV, et vous gardez le numéro de récépissé et le code de cession dans la fiche du véhicule.</p></div>
     </div>
   </div>
 </section>
@@ -316,10 +327,10 @@
 <section>
   <div class="conteneur">
     <div class="confiance">
-      <div class="point"><div class="ic">🔐</div><h3>Vos données chez vous</h3><p>Clients et chiffres restent sur votre appareil. Personne d'autre n'y a accès.</p></div>
-      <div class="point"><div class="ic">💾</div><h3>Sauvegarde automatique</h3><p>Une copie par jour dans le dossier de votre choix (OneDrive, clé USB…).</p></div>
-      <div class="point"><div class="ic">🏷️</div><h3>À votre image</h3><p>Le nom et le logo de votre garage, en haut de l'appli et sur vos documents.</p></div>
-      <div class="point"><div class="ic">📱</div><h3>Partout</h3><p>Sur l'ordinateur du bureau comme sur le téléphone, même sans Internet.</p></div>
+      <div class="point"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></div><h3>Vos données chez vous</h3><p>Clients et chiffres restent sur votre appareil. Personne d'autre n'y a accès.</p></div>
+      <div class="point"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-folder-sync"/></svg></div><h3>Sauvegarde automatique</h3><p>Une copie par jour dans le dossier de votre choix (OneDrive, clé USB…).</p></div>
+      <div class="point"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></div><h3>À votre image</h3><p>Le nom et le logo de votre garage, en haut de l'appli et sur vos documents.</p></div>
+      <div class="point"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg></div><h3>Partout</h3><p>Sur l'ordinateur du bureau comme sur le téléphone, même sans Internet.</p></div>
     </div>
   </div>
 </section>
@@ -356,7 +367,7 @@
         <ul class="coches"><li>Toutes les fonctions</li><li>Ordinateur et téléphone</li><li>Mises à jour incluses</li></ul>
       </div>
     </div>
-    <p class="tarifs-note">🎁 Offre de lancement : <b>1 mois d'essai gratuit</b> et <b>mise en route offerte</b> (installation, personnalisation, import de votre fichier clients).</p>
+    <p class="tarifs-note"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Offre de lancement : <b>1 mois d'essai gratuit</b> et <b>mise en route offerte</b> (installation, personnalisation, import de votre fichier clients).</p>
   </div>
 </section>
 
@@ -366,8 +377,8 @@
       <h2>Demandez votre <span class="accent">démo gratuite</span></h2>
       <p>On vous montre l'appli sur vos propres situations, au garage ou à distance. Un mode démonstration avec des clients et des prix fictifs permet ensuite de tout tester sans risque.</p>
       <div class="liens">
-        <a class="bouton wa" id="lienWhatsapp" href="#" hidden>💬 Écrire sur WhatsApp</a>
-        <a class="mail" href="mailto:mrdigitalsolutions.pro@gmail.com?subject=D%C3%A9mo%20MyGarage%20Pro">✉️ mrdigitalsolutions.pro@gmail.com</a>
+        <a class="bouton wa" id="lienWhatsapp" href="#" hidden><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Écrire sur WhatsApp</a>
+        <a class="mail" href="mailto:mrdigitalsolutions.pro@gmail.com?subject=D%C3%A9mo%20MyGarage%20Pro"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> mrdigitalsolutions.pro@gmail.com</a>
       </div>
     </div>
     <form class="demande" id="formDemande">
