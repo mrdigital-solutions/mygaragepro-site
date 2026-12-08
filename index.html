@@ -108,6 +108,10 @@
   .point h3 { margin: 8px 0 6px; font-size: 20px; }
   .point p { margin: 0; color: var(--gris); font-size: 17px; }
 
+  /* Photos d'ambiance */
+  .photo { display: block; width: 100%; border-radius: 20px; object-fit: cover; box-shadow: 0 18px 44px rgba(15,27,45,.18); }
+  .photo.bandeau { aspect-ratio: 21 / 8; object-position: center 35%; margin: 0 0 26px; }
+
   /* Étapes */
   .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: e; text-align: left; }
   .etape { background: var(--fond); border-radius: 16px; padding: 28px; border: 1px solid var(--bord); }
@@ -163,6 +167,7 @@
     .ecrans .ordi { display: none; }
     .ecrans .tel { position: static; width: 250px; margin: 10px auto 0; }
     .douleurs, .etapes { grid-template-columns: 1fr; }
+    .photo.bandeau { aspect-ratio: 4 / 3; object-position: 30% center; }
     .confiance { grid-template-columns: 1fr 1fr; }
     /* Les 6 fonctions défilent de côté au lieu de s'empiler */
     .fonctions { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -22px; padding: 4px 22px 14px; }
@@ -311,6 +316,7 @@
   <div class="conteneur centre">
     <h2>Prêt en <span class="accent">3 étapes</span></h2>
     <p class="chapo">On vous installe tout, vous n'avez rien de technique à faire.</p>
+    <img class="photo bandeau" src="img/photo-garagiste.jpg" srcset="img/photo-garagiste-800.jpg 800w, img/photo-garagiste.jpg 1600w" sizes="(max-width: 920px) 100vw, 1100px" alt="Un garagiste souriant à son bureau, devant son ordinateur, avec les voitures du parc derrière la vitre" loading="lazy">
     <div class="etapes">
       <div class="etape"><h3>On l'installe</h3><p>Sur votre ordinateur et votre téléphone, comme une application.</p></div>
       <div class="etape"><h3>Vous la personnalisez</h3><p>Nom, adresse, SIRET et logo : vos documents sont à votre nom. Votre fichier clients Excel s'importe en un clic.</p></div>
