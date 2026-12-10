@@ -33,6 +33,9 @@
   .haut .conteneur { display: flex; align-items: center; gap: 18px; height: 78px; }
   .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 24px; white-space: nowrap; }
   .marque img { width: 56px; height: 56px; border-radius: 12px; }
+  .marque-nom { display: flex; flex-direction: column; line-height: 1; }
+  .marque-l1 { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-weight: 800; letter-spacing: .04em; }
+  .marque-l2 { margin-top: 6px; font-size: 10.5px; font-weight: 600; letter-spacing: .18em; color: #5eead4; }
   .haut nav { margin-left: auto; display: flex; gap: 24px; }
   .haut nav a { color: #c9d3e3; text-decoration: none; font-size: 16px; font-weight: 600; }
   .haut nav a:hover { color: #fff; }
@@ -222,7 +225,7 @@
 
 <header class="haut">
   <div class="conteneur">
-    <a class="marque" href="#"><img src="img/icon-192.png" alt="">MyGarage <span class="accent">Pro</span></a>
+    <a class="marque" href="#"><img src="img/icon-192.png" alt=""><span class="marque-nom"><span class="marque-l1">MYGARAGE <span class="accent">PRO</span></span><span class="marque-l2">GESTION DU GARAGE</span></span></a>
     <nav><a href="#fonctions">Fonctions</a><a href="#compta">Compta</a><a href="#tarifs">Tarifs</a><a href="#demo">Démo</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
     <a class="bouton plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span class="long">Essayer la démo</span><span class="court">Démo</span></a>
   </div>
