@@ -374,7 +374,7 @@
       </div>
     </div>
     <p class="tarifs-note"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Offre de lancement : <b>1 mois d'essai gratuit</b> et <b>mise en route offerte</b> (installation, personnalisation, import de votre fichier clients).</p>
-    <p class="tarifs-legal">Carte demandée à l’inscription, aucun prélèvement pendant le mois d’essai, résiliation en un clic. Paiement sécurisé par Stripe.<br>Prix nets : TVA non applicable, art. 293 B du CGI.</p>
+    <p class="tarifs-legal">Carte demandée à l’inscription, aucun prélèvement pendant le mois d’essai, résiliable à tout moment sur simple e-mail. Paiement sécurisé par Stripe.<br>Prix nets : TVA non applicable, art. 293 B du CGI.</p>
   </div>
 </section>
 
@@ -410,6 +410,8 @@
       <details><summary>Je n'ai pas l'habilitation SIV, ça marche quand même ?</summary><p>Oui. Vous imprimez les Cerfa officiels préremplis. Si vous obtenez le SIV plus tard, l'aide-mémoire SIV est déjà prêt.</p></details>
       <details><summary>Je vends surtout des ex-taxis, c'est adapté ?</summary><p>Oui, c'est même né dans un garage qui en revend beaucoup : suivi de la dépose (lumineux, taximètre, terminal, marquage), contrôle de la batterie hybride, provenance ex-taxi / ex-VTC / flotte / reprise.</p></details>
       <details><summary>Mon fichier clients est dans Excel, je dois tout ressaisir ?</summary><p>Non, il s'importe directement (.xlsx ou .csv). Les numéros en double ne sont pas ajoutés deux fois.</p></details>
+      <details><summary>Que se passe-t-il après mon inscription ?</summary><p>Vous recevez aussitôt un e-mail de confirmation de Stripe. Nous vous contactons ensuite sous 24 h (jours ouvrés) pour installer l'application sur votre ordinateur et votre téléphone, la personnaliser à votre nom et importer votre fichier clients. Pour l'activer, il suffit de saisir dans l'appli l'adresse e-mail utilisée lors de l'inscription. Rien n'est prélevé pendant le mois d'essai.</p></details>
+      <details><summary>Comment résilier ?</summary><p>Par simple e-mail à mrdigitalsolutions.pro@gmail.com, à tout moment. Si vous résiliez pendant le mois d'essai, vous ne payez rien. Après résiliation, l'appli reste consultable : vos fiches restent sur votre appareil.</p></details>
       <details><summary>Le prix change selon la taille du garage ?</summary><p>Non, c'est le même prix pour tous, avec toutes les fonctions. Pas de frais cachés.</p></details>
     </div>
   </div>
@@ -425,10 +427,10 @@
 <script>
   /* Coordonnées de contact : mettre le numéro WhatsApp au format international, sans + ni espaces (ex. 33612345678). */
   const CONTACT = { email: 'mrdigitalsolutions.pro@gmail.com', whatsapp: '' };
-  // Liens de paiement Stripe – MODE TEST : à remplacer par les liens réels au lancement.
+  // Liens de paiement Stripe (réels, essai de 30 jours)
   const PAIEMENT = {
-    mois: 'https://buy.stripe.com/test_eVq5kD8RAegngYy5di4sE00',
-    an: 'https://buy.stripe.com/test_dRmaEX0l40px9w6dJO4sE01',
+    mois: 'https://buy.stripe.com/aFa7sLebU4FN7nY7lq4sE06',
+    an: 'https://buy.stripe.com/aFa14n3xg3BJ23EaxC4sE07',
   };
   document.getElementById('payerMois').href = PAIEMENT.mois;
   document.getElementById('payerAn').href = PAIEMENT.an;
