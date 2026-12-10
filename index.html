@@ -155,6 +155,9 @@
   .tarif .pleine-largeur { display: flex; justify-content: center; width: 100%; box-sizing: border-box; margin-top: 22px; }
   .tarif .bouton.contour { color: var(--nuit); border-color: var(--vert-eau-fonce); background: #fff; }
   .tarif .bouton.contour:hover { background: var(--vert-eau-clair); }
+  .lancement { display: inline-flex; align-items: center; gap: 8px; margin: 4px auto 30px; padding: 10px 20px; border-radius: 999px; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-size: 17px; }
+  .lancement .ic { color: #ea580c; }
+  .garanti { margin: -2px 0 8px; color: #c2410c; font-weight: 700; font-size: 15px; }
   .tarifs-legal { text-align: center; color: var(--gris); font-size: 14px; margin-top: 10px; }
   .tarifs-note { text-align: center; color: var(--gris); font-size: 16px; margin-top: 22px; }
 
@@ -441,10 +444,12 @@
   <div class="conteneur centre">
     <h2>Un prix simple, <span class="accent">tout compris.</span></h2>
     <p class="chapo">Toutes les fonctions, quelle que soit la taille de votre garage. Sans engagement.</p>
+    <p class="lancement"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> <b>Tarif de lancement</b> · garanti tant que vous restez abonné</p>
     <div class="tarifs">
       <div class="tarif">
         <h3>Mensuel</h3>
         <div class="prix">29 €<small> / mois</small></div>
+        <p class="garanti">Prix bloqué tant que vous restez abonné</p>
         <p class="sous">Sans engagement, résiliable à tout moment.</p>
         <ul class="coches"><li>Toutes les fonctions</li><li>Ordinateur, téléphone et tablette synchronisés</li><li>Mises à jour incluses</li></ul>
         <a class="bouton contour pleine-largeur" id="payerMois" href="#" target="_blank" rel="noopener">Essayer 1 mois gratuit</a>
@@ -453,13 +458,14 @@
         <span class="badge">2 mois offerts</span>
         <h3>Annuel</h3>
         <div class="prix">290 €<small> / an</small></div>
+        <p class="garanti">Prix bloqué tant que vous restez abonné</p>
         <p class="sous">Soit environ 24 € par mois.</p>
         <ul class="coches"><li>Toutes les fonctions</li><li>Ordinateur, téléphone et tablette synchronisés</li><li>Mises à jour incluses</li></ul>
         <a class="bouton plein pleine-largeur" id="payerAn" href="#" target="_blank" rel="noopener">Essayer 1 mois gratuit</a>
       </div>
     </div>
     <p class="tarifs-note"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Offre de lancement : <b>1 mois d'essai gratuit</b> et <b>mise en route offerte</b> (installation, personnalisation, import de votre fichier clients).</p>
-    <p class="tarifs-legal">Moyen de paiement demandé à l’inscription (carte bancaire, PayPal…), aucun prélèvement pendant le mois d’essai, résiliable à tout moment sur simple e-mail. Paiement sécurisé par Stripe. <a href="cgv.html">Conditions générales de vente</a>.<br>Prix nets : TVA non applicable, art. 293 B du CGI.</p>
+    <p class="tarifs-legal">Moyen de paiement demandé à l’inscription (carte bancaire, PayPal…), aucun prélèvement pendant le mois d’essai, résiliable à tout moment sur simple e-mail. Paiement sécurisé par Stripe. <a href="cgv.html">Conditions générales de vente</a>.<br>Prix nets : TVA non applicable, art. 293 B du CGI. Tarif de lancement : le prix de votre inscription reste le même tant que vous ne résiliez pas.</p>
   </div>
 </section>
 
