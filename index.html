@@ -217,6 +217,16 @@
     form.demande { grid-template-columns: 1fr; padding: 22px; }
   }
   @media (min-width: 921px) { .tel-seul { display: none; } }
+  /* Captures : réagissent au survol, s'ouvrent en grand au clic */
+  .ecrans .ordi, .tel, .zoom .capture { transition: transform .25s ease, box-shadow .25s ease; cursor: zoom-in; }
+  .ecrans .ordi:hover, .zoom .capture:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 34px 80px rgba(0,0,0,.4); }
+  .tel:hover { transform: translateY(-6px) scale(1.04); box-shadow: 0 36px 70px rgba(0,0,0,.5); z-index: 2; }
+  .agrandi { position: fixed; inset: 0; z-index: 1000; background: rgba(8,13,24,.88); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; opacity: 0; transition: opacity .2s; }
+  .agrandi.ouvert { opacity: 1; }
+  .agrandi img { max-width: min(1400px, 100%); max-height: 100%; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6); transform: scale(.96); transition: transform .2s; }
+  .agrandi.ouvert img { transform: none; }
+  .agrandi.mobile img { border-radius: 26px; border: 8px solid #0a0f18; }
+  .agrandi button { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -477,6 +487,29 @@
     if (CONTACT.whatsapp) window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(texte)}`, '_blank', 'noopener');
     else location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Démo MyGarage Pro – ' + f.garage.value)}&body=${encodeURIComponent(texte)}`;
   });
+</script>
+<script>
+// Captures d'écran : clic = ouverture en grand
+(() => {
+  const imgs = document.querySelectorAll('.ecrans .ordi, .tel img, .zoom .capture');
+  function ouvrir(img) {
+    const f = document.createElement('div');
+    f.className = 'agrandi' + (img.closest('.tel') ? ' mobile' : '');
+    f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', img.alt || 'Capture');
+    f.innerHTML = '<button type="button" aria-label="Fermer">×</button>';
+    const g = new Image(); g.src = img.currentSrc || img.src; g.alt = img.alt; f.appendChild(g);
+    const fermer = () => { f.classList.remove('ouvert'); document.removeEventListener('keydown', clavier); setTimeout(() => f.remove(), 200); };
+    const clavier = (e) => { if (e.key === 'Escape') fermer(); };
+    f.addEventListener('click', fermer); document.addEventListener('keydown', clavier);
+    document.body.appendChild(f); requestAnimationFrame(() => f.classList.add('ouvert'));
+  }
+  imgs.forEach((img) => {
+    const cible = img.closest('.tel') || img;
+    cible.tabIndex = 0; cible.setAttribute('role', 'button'); cible.title = 'Agrandir';
+    cible.addEventListener('click', () => ouvrir(img));
+    cible.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(img); } });
+  });
+})();
 </script>
 </body>
 </html>
