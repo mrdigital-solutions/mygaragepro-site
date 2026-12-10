@@ -142,6 +142,10 @@
   .tarif .prix { font-size: 52px; font-weight: 800; line-height: 1; margin: 14px 0 4px; }
   .tarif .prix small { font-size: 18px; font-weight: 600; color: var(--gris); }
   .tarif .sous { color: var(--gris); font-size: 16px; margin: 0 0 18px; }
+  .tarif .pleine-largeur { display: flex; justify-content: center; width: 100%; box-sizing: border-box; margin-top: 22px; }
+  .tarif .bouton.contour { color: var(--nuit); border-color: var(--vert-eau-fonce); background: #fff; }
+  .tarif .bouton.contour:hover { background: var(--vert-eau-clair); }
+  .tarifs-legal { text-align: center; color: var(--gris); font-size: 14px; margin-top: 10px; }
   .tarifs-note { text-align: center; color: var(--gris); font-size: 16px; margin-top: 22px; }
 
   /* Contact */
@@ -355,19 +359,22 @@
     <div class="tarifs">
       <div class="tarif">
         <h3>Mensuel</h3>
-        <div class="prix">29 €<small> HT / mois</small></div>
+        <div class="prix">29 €<small> / mois</small></div>
         <p class="sous">Sans engagement, résiliable à tout moment.</p>
         <ul class="coches"><li>Toutes les fonctions</li><li>Ordinateur et téléphone</li><li>Mises à jour incluses</li></ul>
+        <a class="bouton contour pleine-largeur" id="payerMois" href="#" target="_blank" rel="noopener">Essayer 1 mois gratuit</a>
       </div>
       <div class="tarif vedette">
         <span class="badge">2 mois offerts</span>
         <h3>Annuel</h3>
-        <div class="prix">290 €<small> HT / an</small></div>
+        <div class="prix">290 €<small> / an</small></div>
         <p class="sous">Soit environ 24 € par mois.</p>
         <ul class="coches"><li>Toutes les fonctions</li><li>Ordinateur et téléphone</li><li>Mises à jour incluses</li></ul>
+        <a class="bouton plein pleine-largeur" id="payerAn" href="#" target="_blank" rel="noopener">Essayer 1 mois gratuit</a>
       </div>
     </div>
     <p class="tarifs-note"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Offre de lancement : <b>1 mois d'essai gratuit</b> et <b>mise en route offerte</b> (installation, personnalisation, import de votre fichier clients).</p>
+    <p class="tarifs-legal">Carte demandée à l’inscription, aucun prélèvement pendant le mois d’essai, résiliation en un clic. Paiement sécurisé par Stripe.<br>Prix nets : TVA non applicable, art. 293 B du CGI.</p>
   </div>
 </section>
 
@@ -418,6 +425,13 @@
 <script>
   /* Coordonnées de contact : mettre le numéro WhatsApp au format international, sans + ni espaces (ex. 33612345678). */
   const CONTACT = { email: 'mrdigitalsolutions.pro@gmail.com', whatsapp: '' };
+  // Liens de paiement Stripe – MODE TEST : à remplacer par les liens réels au lancement.
+  const PAIEMENT = {
+    mois: 'https://buy.stripe.com/test_eVq5kD8RAegngYy5di4sE00',
+    an: 'https://buy.stripe.com/test_dRmaEX0l40px9w6dJO4sE01',
+  };
+  document.getElementById('payerMois').href = PAIEMENT.mois;
+  document.getElementById('payerAn').href = PAIEMENT.an;
 
   const wa = document.getElementById('lienWhatsapp');
   if (CONTACT.whatsapp) {
