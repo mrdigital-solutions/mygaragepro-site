@@ -30,9 +30,9 @@
 
   /* Barre du haut */
   .haut { position: sticky; top: 0; z-index: 10; background: rgba(15,27,45,.96); backdrop-filter: blur(8px); border-bottom: 3px solid var(--vert-eau); }
-  .haut .conteneur { display: flex; align-items: center; gap: 18px; height: 66px; }
-  .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 20px; white-space: nowrap; }
-  .marque img { width: 40px; height: 40px; border-radius: 9px; }
+  .haut .conteneur { display: flex; align-items: center; gap: 18px; height: 78px; }
+  .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 24px; white-space: nowrap; }
+  .marque img { width: 56px; height: 56px; border-radius: 12px; }
   .haut nav { margin-left: auto; display: flex; gap: 24px; }
   .haut nav a { color: #c9d3e3; text-decoration: none; font-size: 16px; font-weight: 600; }
   .haut nav a:hover { color: #fff; }
@@ -182,6 +182,8 @@
   footer a { color: #5eead4; }
 
   @media (max-width: 920px) {
+    .marque img { width: 46px; height: 46px; }
+    .marque { font-size: 21px; }
     body { font-size: 17px; }
     .heros { padding: 44px 0 56px; }
     .heros h1 { font-size: 40px; }
