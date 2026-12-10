@@ -183,7 +183,13 @@
   details p { color: var(--gris); margin: 10px 0 2px; font-size: 17px; }
 
   footer { background: #0a1220; color: #a9b6cc; padding: 40px 0; font-size: 15px; }
-  footer .conteneur { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; }
+  footer .pied { display: flex; flex-wrap: wrap; gap: 28px 60px; justify-content: space-between; align-items: flex-start; }
+  footer .pied-marque p { margin: 14px 0 0; line-height: 1.6; }
+  footer .pied-liens { display: flex; flex-direction: column; gap: 10px; }
+  footer .pied-liens a { text-decoration: none; }
+  footer .pied-liens a:hover { text-decoration: underline; }
+  footer .pied-bas { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #7f8ba0; }
+  footer .marque { color: #fff; }
   footer b { color: #fff; }
   footer a { color: #5eead4; }
 
@@ -212,6 +218,9 @@
     .haut nav { display: none; }
     .haut .bouton { margin-left: auto; }
     .long { display: none; } .court { display: inline; }
+    /* Téléphone : le bouton Démo du haut n'apparaît qu'une fois passés ceux de l'accueil */
+    .haut .bouton { transition: opacity .25s, transform .25s; }
+    .haut:not(.bouton-visible) .bouton { opacity: 0; transform: translateY(-6px); pointer-events: none; }
     h2 { font-size: 32px; }
     .zoom h3 { font-size: 28px; }
     section { padding: 60px 0; }
@@ -511,10 +520,19 @@
 </section>
 
 <footer>
-  <div class="conteneur">
-    <div><b>MyGarage Pro</b> – la gestion complète du garage VO.<br>Conçue et éditée par <b>MR Digital Solutions</b> · SIREN 834 059 453</div>
-    <div><a href="https://mrdigital-solutions.github.io/mygaragepro/">Déjà client ? Ouvrir l'appli</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité</a><br>© 2026 MR Digital Solutions – tous droits réservés. Captures réalisées avec des données fictives.</div>
+  <div class="conteneur pied">
+    <div class="pied-marque">
+      <a class="marque" href="#"><img src="img/icon-192.png" alt=""><span class="marque-nom"><span class="marque-l1">MYGARAGE <span class="accent">PRO</span></span><span class="marque-l2">GESTION DU GARAGE</span></span></a>
+      <p>La gestion complète du garage VO.<br>Conçue et éditée par <b>MR Digital Solutions</b><br>SIREN 834 059 453</p>
+    </div>
+    <nav class="pied-liens">
+      <a href="https://mrdigital-solutions.github.io/mygaragepro/">Déjà client ? Ouvrir l’appli</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">Conditions générales de vente</a>
+      <a href="confidentialite.html">Confidentialité</a>
+    </nav>
   </div>
+  <div class="conteneur pied-bas">© 2026 MR Digital Solutions – tous droits réservés · Captures réalisées avec des données fictives.</div>
 </footer>
 
 <script>
@@ -542,6 +560,14 @@
     if (CONTACT.whatsapp) window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(texte)}`, '_blank', 'noopener');
     else location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Démo MyGarage Pro – ' + f.garage.value)}&body=${encodeURIComponent(texte)}`;
   });
+</script>
+<script>
+// Bouton Démo du haut : visible quand ceux de l'accueil ne le sont plus
+(() => {
+  const haut = document.querySelector('.haut'), actions = document.querySelector('.heros .actions');
+  if (!haut || !actions || !('IntersectionObserver' in window)) { haut && haut.classList.add('bouton-visible'); return; }
+  new IntersectionObserver(([e]) => haut.classList.toggle('bouton-visible', !e.isIntersecting)).observe(actions);
+})();
 </script>
 <script>
 // Captures d'écran : clic = ouverture en grand
