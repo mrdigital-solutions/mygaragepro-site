@@ -52,6 +52,13 @@
   .heros h1 { font-size: 58px; line-height: 1.05; margin: 18px 0 20px; }
   .heros p.intro { font-size: 21px; color: #d3dbe8; margin: 0 0 30px; max-width: 580px; }
   .heros .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .heros .sans-inscription { margin: 14px 0 0; color: #b9c4d6; font-size: 16px; }
+  #demo .demo-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 30px 0; text-align: left; }
+  #demo .demo-points div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 20px 22px; }
+  #demo .demo-points b { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 19px; }
+  #demo .demo-points b .ic { color: var(--vert-eau); }
+  #demo .demo-points p { margin: 8px 0 0; color: #d3dbe8; }
+  #demo .demo-note { color: #b9c4d6; font-size: 15px; margin: 16px 0 0; }
   .heros .rassure { margin-top: 24px; color: #b9c4d6; font-size: 16px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .heros .rassure span::before { content: "✓ "; color: var(--vert-eau); font-weight: 800; }
   .ecrans { position: relative; height: 470px; }
@@ -179,7 +186,7 @@
     .heros { padding: 44px 0 56px; }
     .heros h1 { font-size: 40px; }
     .heros p.intro { font-size: 19px; }
-    .heros .grille, .zoom, .deux-choix, .contact, .tarifs { grid-template-columns: 1fr; }
+    .heros .grille, .zoom, .deux-choix, .contact, .tarifs, #demo .demo-points { grid-template-columns: 1fr; }
     .zoom.inverse .texte { order: 0; }
     .ecrans { height: auto; }
     .ecrans .ordi { display: none; }
@@ -209,13 +216,13 @@
 </head>
 <body>
 <!-- Icônes : Lucide (https://lucide.dev), licence ISC © Lucide Icons and Contributors -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-phone-missed" viewBox="0 0 24 24"><path d="m16 2 6 6" /><path d="m22 2-6 6" /><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12" /><path d="M4 14h9" /><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-folder-sync" viewBox="0 0 24 24"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v.5" /><path d="M12 10v4h4" /><path d="m12 14 1.535-1.605a5 5 0 0 1 8 1.5" /><path d="M22 22v-4h-4" /><path d="m22 18-1.535 1.605a5 5 0 0 1-8-1.5" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-monitor-smartphone" viewBox="0 0 24 24"><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-move-horizontal" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4" /><path d="M2 12h20" /><path d="m6 8-4 4 4 4" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-phone-missed" viewBox="0 0 24 24"><path d="m16 2 6 6" /><path d="m22 2-6 6" /><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12" /><path d="M4 14h9" /><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-folder-sync" viewBox="0 0 24 24"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v.5" /><path d="M12 10v4h4" /><path d="m12 14 1.535-1.605a5 5 0 0 1 8 1.5" /><path d="M22 22v-4h-4" /><path d="m22 18-1.535 1.605a5 5 0 0 1-8-1.5" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-monitor-smartphone" viewBox="0 0 24 24"><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-move-horizontal" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4" /><path d="M2 12h20" /><path d="m6 8-4 4 4 4" /></symbol></svg>
 
 <header class="haut">
   <div class="conteneur">
     <a class="marque" href="#"><img src="img/icon-192.png" alt="">MyGarage <span class="accent">Pro</span></a>
-    <nav><a href="#fonctions">Fonctions</a><a href="#compta">Compta</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></nav>
-    <a class="bouton plein" href="#contact"><span class="long">Demander une démo</span><span class="court">Démo</span></a>
+    <nav><a href="#fonctions">Fonctions</a><a href="#compta">Compta</a><a href="#tarifs">Tarifs</a><a href="#demo">Démo</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+    <a class="bouton plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span class="long">Essayer la démo</span><span class="court">Démo</span></a>
   </div>
 </header>
 
@@ -226,9 +233,10 @@
       <h1>Tout votre garage dans <span class="accent">une seule appli.</span></h1>
       <p class="intro">Clients à rappeler, stock et marges, Cerfa préremplis, livre de police et dossier pour le comptable : MyGarage Pro fait la paperasse, vous vendez des voitures.</p>
       <div class="actions">
-        <a class="bouton plein" href="#contact">Demander une démo gratuite</a>
-        <a class="bouton contour" href="#fonctions">Voir ce qu'elle fait</a>
+        <a class="bouton plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Essayer la démo en direct</a>
+        <a class="bouton contour" href="#contact">Demander une démo guidée</a>
       </div>
+      <p class="sans-inscription">Démo avec des clients et des voitures fictifs : sans inscription, sans carte bancaire.</p>
       <div class="rassure"><span>Sur ordinateur et téléphone</span><span>Avec ou sans accès SIV</span><span>Vos données restent chez vous</span></div>
     </div>
     <div class="ecrans">
@@ -352,6 +360,20 @@
   </div>
 </section>
 
+<section id="demo" class="sombre">
+  <div class="conteneur centre">
+    <h2>Essayez-la <span class="accent">tout de suite</span></h2>
+    <p class="chapo">Pas besoin de nous appeler ni de vous inscrire : la démo s'ouvre dans votre navigateur, sur ordinateur ou téléphone.</p>
+    <div class="demo-points">
+      <div><b><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> 28 clients fictifs</b><p>Acheteurs, vendeurs, rappels en retard : l'écran Aujourd'hui est déjà rempli.</p></div>
+      <div><b><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg> Un vrai stock</b><p>Véhicules, frais, marges, Cerfa préremplis et livre de police à manipuler librement.</p></div>
+      <div><b><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> Sans risque</b><p>Cliquez partout, ajoutez, modifiez : tout est fictif. Une fois abonné, l'appli repart vierge pour vos vrais clients.</p></div>
+    </div>
+    <a class="bouton plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Ouvrir la démo</a>
+    <p class="demo-note">Un bandeau jaune « MODE TEST » rappelle que vous êtes dans la démo. Pour démarrer pour de vrai : « Essayer 1 mois gratuit » ci-dessous.</p>
+  </div>
+</section>
+
 <section id="tarifs">
   <div class="conteneur centre">
     <h2>Un prix simple, <span class="accent">tout compris.</span></h2>
@@ -382,8 +404,9 @@
   <div class="conteneur contact">
     <div class="infos">
       <h2>Demandez votre <span class="accent">démo gratuite</span></h2>
-      <p>On vous montre l'appli sur vos propres situations, au garage ou à distance. Un mode démonstration avec des clients et des prix fictifs permet ensuite de tout tester sans risque.</p>
+      <p>Vous préférez qu'on vous la montre ? On vous présente l'appli sur vos propres situations, au garage ou à distance. Et pour la découvrir seul, la démo en direct est ouverte à tous, sans inscription.</p>
       <div class="liens">
+        <a class="bouton plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Essayer la démo en direct</a>
         <a class="bouton wa" id="lienWhatsapp" href="#" hidden><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Écrire sur WhatsApp</a>
         <a class="mail" href="mailto:mrdigitalsolutions.pro@gmail.com?subject=D%C3%A9mo%20MyGarage%20Pro"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> mrdigitalsolutions.pro@gmail.com</a>
       </div>
@@ -426,7 +449,7 @@
 
 <script>
   /* Coordonnées de contact : mettre le numéro WhatsApp au format international, sans + ni espaces (ex. 33612345678). */
-  const CONTACT = { email: 'mrdigitalsolutions.pro@gmail.com', whatsapp: '' };
+  const CONTACT = { email: 'mrdigitalsolutions.pro@gmail.com', whatsapp: '33668139751' };
   // Liens de paiement Stripe (réels, essai de 30 jours)
   const PAIEMENT = {
     mois: 'https://buy.stripe.com/aFa7sLebU4FN7nY7lq4sE06',
