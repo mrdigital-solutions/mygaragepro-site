@@ -1,362 +1,132 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyGarage Pro – La gestion complète de votre garage VO</title>
 <meta name="description" content="MyGarage Pro : clients, stock de véhicules, Cerfa préremplis, livre de police et dossier pour le comptable. Pensé pour les garages d'occasion. Par MR Digital Solutions.">
 <meta name="theme-color" content="#0f1b2d">
+<link rel="canonical" href="https://mrdigital-solutions.github.io/mygaragepro-site/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<!-- Aperçu quand le lien est partagé (WhatsApp, Facebook…). Mettre l'adresse complète du site lors de la mise en ligne. -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mrdigital-solutions.github.io/mygaragepro-site/">
 <meta property="og:title" content="MyGarage Pro – Tout votre garage dans une seule appli">
 <meta property="og:description" content="Clients, stock et marges, Cerfa préremplis, livre de police et dossier pour le comptable. Pour les garages de véhicules d'occasion.">
-<meta property="og:image" content="img/partage.jpg">
+<meta property="og:image" content="https://mrdigital-solutions.github.io/mygaragepro-site/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --nuit: #0f1b2d; --nuit2: #16294a; --vert-eau: #2dd4bf; --vert-eau-fonce: #0f766e; --vert-eau-clair: #e6fbf7;
-          --texte: #14213a; --gris: #4a566b; --fond: #f5f7fb; --carte: #fff; --bord: #e1e6ef; --vert: #1f8a4c; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font: 18px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--texte); background: var(--fond); }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; }
-  h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
-  .conteneur { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
-  .accent { color: var(--vert-eau-fonce); }
-  .haut .accent, .heros .accent, .sombre .accent { color: var(--vert-eau); }
-  .court { display: none; }
-
-  /* Barre du haut */
-  .haut { position: sticky; top: 0; z-index: 10; background: rgba(15,27,45,.96); backdrop-filter: blur(8px); border-bottom: 3px solid var(--vert-eau); }
-  .haut .conteneur { display: flex; align-items: center; gap: 18px; height: 78px; }
-  .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 24px; white-space: nowrap; }
-  .marque img { width: 56px; height: 56px; border-radius: 12px; }
-  .marque-nom { display: flex; flex-direction: column; line-height: 1; }
-  .marque-l1 { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-weight: 800; letter-spacing: .04em; }
-  .marque-l2 { margin-top: 6px; font-size: 10.5px; font-weight: 600; letter-spacing: .18em; color: #5eead4; }
-  .haut nav { margin-left: auto; display: flex; gap: 24px; }
-  .haut nav a { color: #c9d3e3; text-decoration: none; font-size: 16px; font-weight: 600; }
-  .haut nav a:hover { color: #fff; }
-  .bouton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 18px; font-family: inherit; }
-  .bouton.plein { background: var(--vert-eau); color: #042f2e; box-shadow: 0 6px 20px rgba(45,212,191,.3); }
-  .bouton.plein:hover { background: #5eead4; }
-  .bouton.contour { border: 2px solid rgba(255,255,255,.35); color: #fff; }
-  .bouton.contour:hover { border-color: #fff; }
-  .bouton.wa { background: #25d366; color: #06301a; }
-  .haut .bouton { padding: 10px 18px; font-size: 16px; white-space: nowrap; }
-
-  /* Héros */
-  .heros { background: linear-gradient(135deg, var(--nuit) 0%, var(--nuit2) 100%); color: #fff; padding: 72px 0 80px; overflow: hidden; position: relative; }
-  .heros::after { content: ""; position: absolute; right: -200px; top: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(rgba(45,212,191,.16), transparent 70%); }
-  .heros .grille { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
-  .surtitre { display: inline-block; color: #99f6e4; background: rgba(45,212,191,.12); border: 1px solid rgba(45,212,191,.35); border-radius: 999px; padding: 5px 16px; font-size: 15px; font-weight: 600; }
-  .heros h1 { font-size: 58px; line-height: 1.05; margin: 18px 0 20px; }
-  .heros p.intro { font-size: 21px; color: #d3dbe8; margin: 0 0 30px; max-width: 580px; }
-  .heros .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .heros .sans-inscription { margin: 14px 0 0; color: #b9c4d6; font-size: 16px; }
-  #demo .demo-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 30px 0; text-align: left; }
-  #demo .demo-points div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 20px 22px; }
-  #demo .demo-points b { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 19px; }
-  #demo .demo-points b .ic { color: var(--vert-eau); }
-  #demo .demo-points p { margin: 8px 0 0; color: #d3dbe8; }
-  #demo .demo-note { color: #b9c4d6; font-size: 15px; margin: 16px 0 0; }
-  .heros .rassure { margin-top: 24px; color: #b9c4d6; font-size: 16px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
-  .heros .rassure span::before { content: "✓ "; color: var(--vert-eau); font-weight: 800; }
-  .ecrans { position: relative; height: 470px; }
-  .ecrans .ordi { position: absolute; right: -120px; top: 10px; width: 640px; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
-  .tel { border-radius: 34px; border: 9px solid #0a0f18; outline: 1px solid #2c3a55; box-shadow: 0 30px 60px rgba(0,0,0,.45); overflow: hidden; background: #000; }
-  .ecrans .tel { position: absolute; left: 0; top: 60px; width: 230px; }
-
-  section { padding: 88px 0; }
-  h2 { font-size: 42px; line-height: 1.12; margin: 0 0 14px; }
-  .chapo { color: var(--gris); font-size: 20px; max-width: 760px; margin: 0 0 40px; }
-  .centre { text-align: center; } .centre .chapo { margin-left: auto; margin-right: auto; }
-  .blanc { background: #fff; }
-
-  /* Icônes au trait (Lucide) */
-  .ic { width: 1.1em; height: 1.1em; vertical-align: -0.18em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .tuile { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: var(--vert-eau-clair); color: var(--vert-eau-fonce); }
-  .tuile .ic { width: 28px; height: 28px; vertical-align: 0; }
-  .douleur .tuile { background: #fdecea; color: #c5221f; }
-  .fonction .tuile { background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); }
-  .point .tuile { margin: 0 auto; width: 64px; height: 64px; border-radius: 18px; }
-  .point .tuile .ic { width: 32px; height: 32px; }
-  .choix h3 .ic { color: #5eead4; }
-  .tarifs-note .ic, .glisser .ic { color: var(--vert-eau-fonce); }
-  .bouton .ic, .mail .ic { margin-right: 4px; }
-
-  /* Problème */
-  .douleurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: left; }
-  .douleur { background: var(--carte); border-radius: 16px; padding: 26px; border: 1px solid var(--bord); }
-  .douleur h3 { margin: 8px 0 6px; font-size: 21px; }
-  .douleur p { margin: 0; color: var(--gris); font-size: 17px; }
-
-  /* Fonctions */
-  .fonctions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .fonction { background: var(--carte); border-radius: 16px; padding: 26px; border: 1px solid var(--bord); border-top: 5px solid var(--c, var(--vert-eau)); }
-  .fonction h3 { margin: 6px 0 10px; font-size: 22px; }
-  .fonction ul { margin: 0; padding-left: 20px; color: var(--gris); font-size: 17px; }
-  .fonction li { margin: 4px 0; }
-  .glisser { display: none; color: var(--gris); font-size: 15px; margin: -24px 0 14px; }
-
-  /* Zoom produit */
-  .zoom { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; }
-  .zoom + .zoom { margin-top: 96px; }
-  .zoom.inverse .texte { order: 2; }
-  .zoom .capture { border-radius: 14px; border: 1px solid var(--bord); box-shadow: 0 20px 50px rgba(15,27,45,.15); }
-  .zoom .tel { max-width: 300px; margin: 0 auto; }
-  .zoom h3 { font-size: 34px; margin: 0 0 12px; line-height: 1.15; }
-  .zoom p { color: var(--gris); margin: 0 0 14px; }
-  .coches { list-style: none; padding: 0; margin: 0; }
-  .coches li { padding-left: 34px; position: relative; margin: 10px 0; }
-  .coches li::before { content: "✓"; position: absolute; left: 0; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--vert-eau-clair); color: var(--vert-eau-fonce); font-weight: 800; font-size: 14px; display: grid; place-items: center; }
-
-  /* SIV */
-  .sombre { background: linear-gradient(135deg, var(--nuit) 0%, var(--nuit2) 100%); color: #fff; }
-  .sombre .chapo { color: #c3cddd; }
-  .deux-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .choix { border: 1px solid rgba(255,255,255,.15); border-radius: 18px; padding: 30px; background: rgba(255,255,255,.05); }
-  .choix h3 { margin: 0 0 8px; font-size: 24px; color: #5eead4; }
-  .choix p { color: #d3dbe8; margin: 0; }
-
-  /* Confiance */
-  .confiance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .point { text-align: center; padding: 10px; }
-  .point h3 { margin: 8px 0 6px; font-size: 20px; }
-  .point p { margin: 0; color: var(--gris); font-size: 17px; }
-
-  /* Photos d'ambiance */
-  .photo { display: block; width: 100%; border-radius: 20px; object-fit: cover; box-shadow: 0 18px 44px rgba(15,27,45,.18); }
-  .photo.bandeau { aspect-ratio: 21 / 8; object-position: center 35%; margin: 0 0 26px; }
-  .photo.bandeau.papiers { margin: 26px 0 30px; object-position: center; }
-  /* Photo + téléphone superposés */
-  .duo { position: relative; padding: 0 40px 210px 0; }
-  .duo .photo { aspect-ratio: 16 / 10; object-position: center; }
-  .duo .tel { position: absolute; right: 0; bottom: 0; width: 170px; max-width: none; margin: 0; }
-
-  /* Étapes */
-  .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: e; text-align: left; }
-  .etape { background: var(--fond); border-radius: 16px; padding: 28px; border: 1px solid var(--bord); }
-  .etape::before { counter-increment: e; content: counter(e); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--vert-eau); color: #042f2e; font-weight: 800; font-size: 20px; margin-bottom: 12px; }
-  .etape h3 { margin: 0 0 6px; font-size: 21px; }
-  .etape p { margin: 0; color: var(--gris); font-size: 17px; }
-
-  /* Tarifs */
-  .tarifs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 880px; margin: 0 auto; text-align: left; }
-  .tarif { background: var(--carte); border: 2px solid var(--bord); border-radius: 22px; padding: 32px; position: relative; }
-  .tarif.vedette { border-color: var(--vert-eau); box-shadow: 0 20px 50px rgba(45,212,191,.18); }
-  .tarif .badge { position: absolute; top: -15px; left: 28px; background: var(--vert-eau); color: #042f2e; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 4px 14px; }
-  .tarif h3 { margin: 0; font-size: 22px; }
-  .tarif .prix { font-size: 52px; font-weight: 800; line-height: 1; margin: 14px 0 4px; }
-  .tarif .prix small { font-size: 18px; font-weight: 600; color: var(--gris); }
-  .tarif .sous { color: var(--gris); font-size: 16px; margin: 0 0 18px; }
-  .tarif .pleine-largeur { display: flex; justify-content: center; width: 100%; box-sizing: border-box; margin-top: 22px; }
-  .tarif .bouton.contour { color: var(--nuit); border-color: var(--vert-eau-fonce); background: #fff; }
-  .tarif .bouton.contour:hover { background: var(--vert-eau-clair); }
-  .lancement { display: inline-flex; align-items: center; gap: 8px; margin: 4px auto 30px; padding: 10px 20px; border-radius: 999px; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-size: 17px; }
-  .lancement .ic { color: #ea580c; }
-  .garanti { margin: -2px 0 8px; color: #c2410c; font-weight: 700; font-size: 15px; }
-  .tarifs-legal { text-align: center; color: var(--gris); font-size: 14px; margin-top: 10px; }
-  .tarifs-note { text-align: center; color: var(--gris); font-size: 16px; margin-top: 22px; }
-
-  /* Contact */
-  .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
-  .contact .infos p { color: #d3dbe8; }
-  .contact .liens { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; align-items: flex-start; }
-  .mail { color: #5eead4; font-weight: 700; text-decoration: none; font-size: 19px; }
-  form.demande { background: #fff; color: var(--texte); border-radius: 20px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  form.demande label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 16px; }
-  form.demande .large { grid-column: 1 / -1; }
-  form.demande input, form.demande textarea { font: inherit; font-size: 17px; padding: 12px 14px; border: 1px solid #c8d0dd; border-radius: 10px; }
-  form.demande input:focus, form.demande textarea:focus { outline: 3px solid rgba(45,212,191,.4); border-color: var(--vert-eau-fonce); }
-  form.demande .note { grid-column: 1 / -1; color: var(--gris); font-size: 15px; margin: 0; }
-
-  /* FAQ */
-  .faq { max-width: 840px; margin: 0 auto; }
-  details { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 18px 22px; margin: 10px 0; }
-  summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; font-size: 18px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--vert-eau-fonce); font-size: 26px; line-height: 1; font-weight: 800; }
-  details[open] summary::after { content: "–"; }
-  details p { color: var(--gris); margin: 10px 0 2px; font-size: 17px; }
-
-  footer { background: #0a1220; color: #a9b6cc; padding: 40px 0; font-size: 15px; }
-  footer .pied { display: flex; flex-wrap: wrap; gap: 28px 60px; justify-content: space-between; align-items: flex-start; }
-  footer .pied-marque p { margin: 14px 0 0; line-height: 1.6; }
-  footer .pied-liens { display: flex; flex-direction: column; gap: 10px; }
-  footer .pied-liens a { text-decoration: none; }
-  footer .pied-liens a:hover { text-decoration: underline; }
-  footer .pied-bas { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #7f8ba0; }
-  footer .marque { color: #fff; }
-  footer b { color: #fff; }
-  footer a { color: #5eead4; }
-
-  @media (max-width: 920px) {
-    .marque img { width: 46px; height: 46px; }
-    .marque { font-size: 21px; }
-    body { font-size: 17px; }
-    .heros { padding: 44px 0 56px; }
-    .heros h1 { font-size: 40px; }
-    .heros p.intro { font-size: 19px; }
-    .heros .grille, .zoom, .deux-choix, .contact, .tarifs, #demo .demo-points { grid-template-columns: 1fr; }
-    .zoom.inverse .texte { order: 0; }
-    .ecrans { height: auto; }
-    .ecrans .ordi { display: none; }
-    .ecrans .tel { position: static; width: 250px; margin: 10px auto 0; }
-    .douleurs, .etapes { grid-template-columns: 1fr; }
-    .photo.bandeau { aspect-ratio: 4 / 3; object-position: 30% center; }
-    .photo.bandeau.papiers { aspect-ratio: 16 / 9; }
-    .duo { padding: 0; }
-    .duo .tel { position: relative; width: 220px; margin: -50px 0 0 auto; right: 10px; }
-    .confiance { grid-template-columns: 1fr 1fr; }
-    /* Les 6 fonctions défilent de côté au lieu de s'empiler */
-    .fonctions { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -22px; padding: 4px 22px 14px; }
-    .fonction { flex: 0 0 84%; scroll-snap-align: center; }
-    .glisser { display: block; }
-    .haut nav { display: none; }
-    .haut .bouton { margin-left: auto; }
-    .long { display: none; } .court { display: inline; }
-    /* Téléphone : le bouton Démo du haut n'apparaît qu'une fois passés ceux de l'accueil */
-    .haut .bouton { transition: opacity .25s, transform .25s; }
-    .haut:not(.bouton-visible) .bouton { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-    h2 { font-size: 32px; }
-    .zoom h3 { font-size: 28px; }
-    section { padding: 60px 0; }
-    .zoom + .zoom { margin-top: 64px; }
-    .zoom .capture.ordi-seul { display: none; }
-    form.demande { grid-template-columns: 1fr; padding: 22px; }
-  }
-  @media (min-width: 921px) { .tel-seul { display: none; } }
-  @media (max-width: 480px) {
-    .marque { font-size: 17px; gap: 8px; }
-    .marque img { width: 40px; height: 40px; }
-    .marque-l2 { font-size: 8px; letter-spacing: .14em; margin-top: 4px; }
-  }
-  /* Synchronisation mise en avant */
-  .synchro .surtitre { display: inline-block; }
-  .sync-visuel { position: relative; max-width: 900px; height: 430px; margin: 46px auto 30px; }
-  .sync-ordi { position: absolute; left: 0; top: 0; width: 72%; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); box-shadow: 0 30px 70px rgba(0,0,0,.5); cursor: zoom-in; transition: transform .25s ease; }
-  .sync-ordi:hover { transform: translateY(-6px) scale(1.02); }
-  .sync-tel { position: absolute; right: 2%; top: 30px; width: 200px; }
-  .sync-rond { position: absolute; left: 63%; top: 150px; width: 84px; height: 84px; border-radius: 50%; background: var(--vert-eau); color: #0f1b2d; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(45,212,191,.18), 0 16px 40px rgba(0,0,0,.4); z-index: 3; }
-  .sync-rond .ic { width: 40px; height: 40px; animation: sync-tourne 3s linear infinite; }
-  @keyframes sync-tourne { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .sync-rond .ic { animation: none; } }
-  .sync-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-  .sync-point { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 22px; }
-  .sync-point .ic { width: 30px; height: 30px; color: var(--vert-eau); }
-  .sync-point h3 { margin: 10px 0 6px; font-size: 20px; }
-  .sync-point p { margin: 0; color: #c3cddd; font-size: 17px; }
-  @media (max-width: 920px) {
-    .sync-visuel { height: auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-    .sync-ordi { position: static; width: 100%; }
-    .sync-rond { position: static; width: 64px; height: 64px; }
-    .sync-rond .ic { width: 30px; height: 30px; }
-    .sync-tel { position: static; width: 220px; }
-    .sync-points { grid-template-columns: 1fr; }
-  }
-  /* Captures : réagissent au survol, s'ouvrent en grand au clic */
-  .ecrans .ordi, .tel, .zoom .capture { transition: transform .25s ease, box-shadow .25s ease; cursor: zoom-in; }
-  .ecrans .ordi:hover, .zoom .capture:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 34px 80px rgba(0,0,0,.4); }
-  .tel:hover { transform: translateY(-6px) scale(1.04); box-shadow: 0 36px 70px rgba(0,0,0,.5); z-index: 2; }
-  .agrandi { position: fixed; inset: 0; z-index: 1000; background: rgba(8,13,24,.88); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; opacity: 0; transition: opacity .2s; }
-  .agrandi.ouvert { opacity: 1; }
-  .agrandi img { max-width: min(1400px, 100%); max-height: 100%; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6); transform: scale(.96); transition: transform .2s; }
-  .agrandi.ouvert img { transform: none; }
-  .agrandi.mobile img { border-radius: 26px; border: 8px solid #0a0f18; }
-  .agrandi button { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+  /* Polices hébergées sur le site (licence SIL OFL) : aucun appel à un service extérieur */
+  @font-face { font-family: "Bricolage"; font-style: normal; font-display: optional; font-weight: 600 800; font-stretch: 80% 100%; src: url(fonts/bricolage-latin.woff2) format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Bricolage"; font-style: normal; font-display: optional; font-weight: 200 800; font-stretch: 75% 100%; src: url(fonts/bricolage-latin-ext.woff2) format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Instrument"; font-style: normal; font-display: swap; font-weight: 400 700; src: url(fonts/instrument-latin.woff2) format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Instrument"; font-style: normal; font-display: swap; font-weight: 400 700; src: url(fonts/instrument-latin-ext.woff2) format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF; }
 </style>
+<script>
+  /* Animations seulement sur ordinateur avec souris, et jamais si le mouvement réduit est demandé */
+  (function () {
+    var d = document.documentElement;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
+      d.classList.add('anim');
+      setTimeout(function () { d.classList.add('anim-pret'); }, 2500);
+    }
+  })();
+</script>
+<link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-<!-- Icônes : Lucide (https://lucide.dev), licence ISC © Lucide Icons and Contributors -->
+<a class="evitement" href="#contenu">Aller au contenu</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-phone-missed" viewBox="0 0 24 24"><path d="m16 2 6 6" /><path d="m22 2-6 6" /><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12" /><path d="M4 14h9" /><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-folder-sync" viewBox="0 0 24 24"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v.5" /><path d="M12 10v4h4" /><path d="m12 14 1.535-1.605a5 5 0 0 1 8 1.5" /><path d="M22 22v-4h-4" /><path d="m22 18-1.535 1.605a5 5 0 0 1-8-1.5" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-monitor-smartphone" viewBox="0 0 24 24"><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /><path d="M5 12.859a10 10 0 0 1 5.17-2.69" /><path d="M19 12.859a10 10 0 0 0-2.007-1.523" /><path d="M2 8.82a15 15 0 0 1 4.177-2.643" /><path d="M22 8.82a15 15 0 0 0-11.288-3.764" /><path d="m2 2 20 20" /></symbol><symbol id="i-move-horizontal" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4" /><path d="M2 12h20" /><path d="m6 8-4 4 4 4" /></symbol></svg>
 
-<header class="haut">
-  <div class="conteneur">
-    <a class="marque" href="#"><img src="img/icon-192.png" alt=""><span class="marque-nom"><span class="marque-l1">MYGARAGE <span class="accent">PRO</span></span><span class="marque-l2">GESTION DU GARAGE</span></span></a>
-    <nav><a href="#synchro">Synchro</a><a href="#fonctions">Fonctions</a><a href="#compta">Compta</a><a href="#tarifs">Tarifs</a><a href="#demo">Démo</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
-    <a class="bouton plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span class="long">Essayer la démo</span><span class="court">Démo</span></a>
+<header class="entete" id="entete">
+  <div class="entete-pilule">
+    <a class="marque" href="#"><img src="img/icon-192.png" alt="" width="40" height="40"><span class="marque-nom"><span class="marque-l1">MYGARAGE <span>PRO</span></span><span class="marque-l2">GESTION DU GARAGE</span></span></a>
+    <nav class="nav-bureau" aria-label="Navigation principale"><a class="lien-souligne" href="#synchro">Synchro</a><a class="lien-souligne" href="#fonctions">Fonctions</a><a class="lien-souligne" href="#compta">Compta</a><a class="lien-souligne" href="#tarifs">Tarifs</a><a class="lien-souligne" href="#faq">Questions</a><a class="lien-souligne" href="#contact">Contact</a></nav>
+    <a class="nav-cta" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span class="long">Essayer la démo</span><span class="court">Démo</span></a>
   </div>
 </header>
 
-<div class="heros">
-  <div class="conteneur grille">
-    <div>
-      <span class="surtitre">Pour les garages de véhicules d'occasion</span>
-      <h1>Tout votre garage dans <span class="accent">une seule appli.</span></h1>
-      <p class="intro">Clients à rappeler, stock et marges, Cerfa préremplis, livre de police et dossier pour le comptable : MyGarage Pro fait la paperasse, vous vendez des voitures. Au bureau comme sur le parking : <b class="accent">tout est synchronisé</b>.</p>
-      <div class="actions">
-        <a class="bouton plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Essayer la démo en direct</a>
-        <a class="bouton contour" href="#contact">Demander une démo guidée</a>
+<main id="contenu">
+<section class="heros">
+  <div class="cadre heros-grille">
+    <div class="heros-texte">
+      <span class="pastille revele">Pour les garages de véhicules d'occasion</span>
+      <h1 class="heros-titre">Tout votre garage dans <em>une seule appli.</em></h1>
+      <p class="heros-intro revele">Clients à rappeler, stock et marges, Cerfa préremplis, livre de police et dossier pour le comptable : MyGarage Pro fait la paperasse, vous vendez des voitures. Au bureau comme sur le parking : <b>tout est synchronisé</b>.</p>
+      <div class="actions revele" id="actionsHeros">
+        <a class="btn btn-plein aimant" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Essayer la démo en direct</span></a>
+        <a class="btn btn-contour" href="#contact"><span>Demander une démo guidée</span></a>
       </div>
-      <p class="sans-inscription">Démo avec des clients et des voitures fictifs : sans inscription, sans carte bancaire.</p>
-      <div class="rassure"><span>Ordinateur, téléphone et tablette synchronisés</span><span>Marche même sans Internet</span><span>Avec ou sans accès SIV</span></div>
+      <p class="sans-inscription revele">Démo avec des clients et des voitures fictifs : sans inscription, sans carte bancaire.</p>
+      <ul class="rassure revele"><li>Ordinateur, téléphone et tablette synchronisés</li><li>Marche même sans Internet</li><li>Avec ou sans accès SIV</li></ul>
     </div>
     <div class="ecrans">
-      <img class="ordi" src="img/vehicules.jpg" alt="Le stock de véhicules dans MyGarage Pro : prix d'achat, frais, marge et durée en stock">
-      <div class="tel"><img src="img/aujourdhui-mobile.jpg" alt="L'écran Aujourd'hui sur téléphone : les clients à rappeler en un clic"></div>
-    </div>
-  </div>
-</div>
-
-<section>
-  <div class="conteneur centre">
-    <h2>Le plus long dans un garage, ce n'est pas de vendre.</h2>
-    <p class="chapo">C'est tout ce qu'il y a autour : retrouver les papiers, remplir les Cerfa, tenir le livre de police, courir après les tickets pour le comptable…</p>
-    <img class="photo bandeau papiers" src="img/photo-paperasse.jpg" srcset="img/photo-paperasse-800.jpg 800w, img/photo-paperasse.jpg 1600w" sizes="(max-width: 920px) 100vw, 1100px" alt="Un bureau couvert de factures, de tickets, de post-it et de clés de voiture" loading="lazy">
-    <div class="douleurs">
-      <div class="douleur"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-folder-open"/></svg></div><h3>Des papiers partout</h3><p>Factures, cartes grises, tickets d'essence, bons de commande : chaque fin de mois, il faut tout rassembler pour le comptable.</p></div>
-      <div class="douleur"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-phone-missed"/></svg></div><h3>Des clients oubliés</h3><p>Un acheteur cherchait exactement la voiture qui vient d'arriver… mais son numéro est sur un post-it perdu.</p></div>
-      <div class="douleur"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg></div><h3>Des marges floues</h3><p>Entre l'essence pour aller chercher la voiture, le péage, les pièces et la dépose taxi, combien a-t-on vraiment gagné ?</p></div>
+      <div class="ecran-ordi capture-zoom" data-grand="img/vehicules.jpg"><picture><source type="image/avif" srcset="img/opt/vehicules-800.avif 800w, img/opt/vehicules-1280.avif 1280w" sizes="(max-width: 1023px) 92vw, 640px"><img src="img/opt/vehicules-1280.webp" srcset="img/opt/vehicules-800.webp 800w, img/opt/vehicules-1280.webp 1280w" sizes="(max-width: 1023px) 92vw, 640px" width="1280" height="800" alt="Le stock de véhicules dans MyGarage Pro : prix d'achat, frais, marge et durée en stock" fetchpriority="high"></picture></div>
+      <div class="tel ecran-tel capture-zoom" data-grand="img/aujourdhui-mobile.jpg"><picture><source type="image/avif" srcset="img/opt/aujourdhui-mobile-390.avif 390w, img/opt/aujourdhui-mobile-780.avif 780w" sizes="230px"><img src="img/opt/aujourdhui-mobile-780.webp" srcset="img/opt/aujourdhui-mobile-390.webp 390w, img/opt/aujourdhui-mobile-780.webp 780w" sizes="230px" width="390" height="844" alt="L'écran Aujourd'hui sur téléphone : les clients à rappeler en un clic"></picture></div>
     </div>
   </div>
 </section>
 
-<section id="synchro" class="sombre synchro">
-  <div class="conteneur">
-    <div class="centre">
-      <span class="surtitre">Nouveau · inclus dans l'abonnement</span>
-      <h2>Au bureau sur l'ordinateur.<br><span class="accent">Sur le parking, sur le téléphone.</span></h2>
-      <p class="chapo">Ajoutez un client au bureau : il est sur votre téléphone quelques secondes plus tard. Modifiez un prix sur le parking : votre ordinateur est déjà à jour. Ordinateur, téléphone et tablette, tout est synchronisé.</p>
+<section class="section">
+  <div class="cadre centre">
+    <h2 class="titre-section revele">Le plus long dans un garage, <em>ce n'est pas de vendre.</em></h2>
+    <p class="chapo revele">C'est tout ce qu'il y a autour : retrouver les papiers, remplir les Cerfa, tenir le livre de police, courir après les tickets pour le comptable…</p>
+    <div class="photo-cadre bandeau revele"><picture><source type="image/avif" srcset="img/opt/photo-paperasse-800.avif 800w, img/opt/photo-paperasse-1600.avif 1600w" sizes="(max-width: 1023px) 92vw, 1200px"><img class="photo parallaxe" src="img/opt/photo-paperasse-1600.webp" srcset="img/opt/photo-paperasse-800.webp 800w, img/opt/photo-paperasse-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 1200px" width="1600" height="900" alt="Un bureau couvert de factures, de tickets, de post-it et de clés de voiture" loading="lazy" decoding="async"></picture></div>
+    <div class="douleurs">
+      <article class="carte douleur revele"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-folder-open"/></svg></div><h3>Des papiers partout</h3><p>Factures, cartes grises, tickets d'essence, bons de commande : chaque fin de mois, il faut tout rassembler pour le comptable.</p></article>
+      <article class="carte douleur revele"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-phone-missed"/></svg></div><h3>Des clients oubliés</h3><p>Un acheteur cherchait exactement la voiture qui vient d'arriver… mais son numéro est sur un post-it perdu.</p></article>
+      <article class="carte douleur revele"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg></div><h3>Des marges floues</h3><p>Entre l'essence pour aller chercher la voiture, le péage, les pièces et la dépose taxi, combien a-t-on vraiment gagné ?</p></article>
     </div>
-    <div class="sync-visuel">
-      <img class="sync-ordi" src="img/vehicules.jpg" alt="Le stock de véhicules sur l'ordinateur" loading="lazy">
+  </div>
+</section>
+
+<section id="synchro" class="section sombre synchro">
+  <div class="cadre">
+    <div class="centre">
+      <span class="pastille pastille-sombre revele">Nouveau · inclus dans l'abonnement</span>
+      <h2 class="titre-section revele">Au bureau sur l'ordinateur.<br><em>Sur le parking, sur le téléphone.</em></h2>
+      <p class="chapo revele">Ajoutez un client au bureau : il est sur votre téléphone quelques secondes plus tard. Modifiez un prix sur le parking : votre ordinateur est déjà à jour. Ordinateur, téléphone et tablette, tout est synchronisé.</p>
+    </div>
+    <div class="sync-visuel revele">
+      <div class="sync-ordi capture-zoom" data-grand="img/vehicules.jpg"><picture><source type="image/avif" srcset="img/opt/vehicules-800.avif 800w, img/opt/vehicules-1280.avif 1280w" sizes="(max-width: 1023px) 92vw, 680px"><img src="img/opt/vehicules-1280.webp" srcset="img/opt/vehicules-800.webp 800w, img/opt/vehicules-1280.webp 1280w" sizes="(max-width: 1023px) 92vw, 680px" width="1280" height="800" alt="Le stock de véhicules sur l'ordinateur" loading="lazy" decoding="async"></picture></div>
       <div class="sync-rond" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg></div>
-      <div class="tel sync-tel"><img src="img/fiche-mobile.jpg" alt="La même fiche véhicule sur le téléphone" loading="lazy"></div>
+      <div class="tel sync-tel capture-zoom" data-grand="img/fiche-mobile.jpg"><picture><source type="image/avif" srcset="img/opt/fiche-mobile-390.avif 390w, img/opt/fiche-mobile-780.avif 780w" sizes="210px"><img src="img/opt/fiche-mobile-780.webp" srcset="img/opt/fiche-mobile-390.webp 390w, img/opt/fiche-mobile-780.webp 780w" sizes="210px" width="390" height="844" alt="La même fiche véhicule sur le téléphone" loading="lazy" decoding="async"></picture></div>
     </div>
     <div class="sync-points">
-      <div class="sync-point"><svg class="ic" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg><h3>Partout à jour</h3><p>Un client, un véhicule, une dépense : enregistré une fois, visible sur tous vos appareils.</p></div>
-      <div class="sync-point"><svg class="ic" aria-hidden="true"><use href="#i-wifi-off"/></svg><h3>Même sans réseau</h3><p>Pas de 4G au fond de l'atelier ? L'appli continue, et rattrape tout dès que le réseau revient.</p></div>
-      <div class="sync-point"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><h3>Hébergé en Europe</h3><p>Vos données ne servent qu'à vous. Activation en un code reçu par e-mail, sur chaque appareil.</p></div>
+      <article class="sync-point revele"><svg class="ic" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg><h3>Partout à jour</h3><p>Un client, un véhicule, une dépense : enregistré une fois, visible sur tous vos appareils.</p></article>
+      <article class="sync-point revele"><svg class="ic" aria-hidden="true"><use href="#i-wifi-off"/></svg><h3>Même sans réseau</h3><p>Pas de 4G au fond de l'atelier ? L'appli continue, et rattrape tout dès que le réseau revient.</p></article>
+      <article class="sync-point revele"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><h3>Hébergé en Europe</h3><p>Vos données ne servent qu'à vous. Activation en un code reçu par e-mail, sur chaque appareil.</p></article>
     </div>
   </div>
 </section>
 
-<section id="fonctions" class="blanc">
-  <div class="conteneur">
-    <h2>Tout ce qu'il faut. <span class="accent">Rien de compliqué.</span></h2>
-    <p class="chapo">Cinq onglets, une couleur par sujet, de gros boutons : on s'en sert dès le premier jour, sans formation.</p>
+<section id="fonctions" class="section">
+  <div class="cadre">
+    <h2 class="titre-section revele">Tout ce qu'il faut. <em>Rien de compliqué.</em></h2>
+    <p class="chapo revele">Cinq onglets, une couleur par sujet, de gros boutons : on s'en sert dès le premier jour, sans formation.</p>
     <p class="glisser"><svg class="ic" aria-hidden="true"><use href="#i-move-horizontal"/></svg> Faites glisser pour voir les 6 parties</p>
     <div class="fonctions">
-      <div class="fonction" style="--c:#c9a646"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></div><h3>Aujourd'hui</h3><ul><li>Les clients à rappeler, en retard en premier</li><li>Les réservations à finaliser</li><li>Les voitures à préparer, les CT à faire</li><li>Le stock qui dort depuis trop longtemps</li></ul></div>
-      <div class="fonction" style="--c:#2e9b54"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div><h3>Clients</h3><ul><li>Acheteurs, vendeurs, prospects</li><li>Appel ou WhatsApp en un clic</li><li>Rappels et historique des appels</li><li>Import de votre fichier Excel existant</li></ul></div>
-      <div class="fonction" style="--c:#d27a1c"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></div><h3>Véhicules</h3><ul><li>Prix d'achat, frais, coût de revient, marge</li><li>Ex-taxi / VTC : suivi de la dépose</li><li>Les acheteurs intéressés, trouvés tout seuls</li><li>Reprise et acompte, reste à payer</li></ul></div>
-      <div class="fonction" style="--c:#3b6fc4"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></div><h3>Documents</h3><ul><li>Bon de commande et facture numérotée</li><li>Cerfa officiels préremplis (cession, achat)</li><li>Aide-mémoire SIV pour ceux qui l'ont</li><li>Livre de police tenu automatiquement</li></ul></div>
-      <div class="fonction" style="--c:#8a5cc0"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-euro"/></svg></div><h3>Compta</h3><ul><li>Ventes, achats, frais par mois ou trimestre</li><li>Notes de frais : essence, repas, loyer…</li><li>TVA sur la marge estimée</li><li>Dossier PDF + Excel pour le comptable</li></ul></div>
-      <div class="fonction" style="--c:#0f1b2d"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Sécurité</h3><ul><li>Données enregistrées sur votre appareil</li><li>Sauvegarde automatique dans votre dossier</li><li>Rappel si vous oubliez de sauvegarder</li><li>À votre nom, avec votre logo</li></ul></div>
+      <article class="carte fonction revele" style="--c:#b8902a"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></div><h3>Aujourd'hui</h3><ul><li>Les clients à rappeler, en retard en premier</li><li>Les réservations à finaliser</li><li>Les voitures à préparer, les CT à faire</li><li>Le stock qui dort depuis trop longtemps</li></ul></article>
+      <article class="carte fonction revele" style="--c:#2e9b54"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div><h3>Clients</h3><ul><li>Acheteurs, vendeurs, prospects</li><li>Appel ou WhatsApp en un clic</li><li>Rappels et historique des appels</li><li>Import de votre fichier Excel existant</li></ul></article>
+      <article class="carte fonction revele" style="--c:#d27a1c"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></div><h3>Véhicules</h3><ul><li>Prix d'achat, frais, coût de revient, marge</li><li>Ex-taxi / VTC : suivi de la dépose</li><li>Les acheteurs intéressés, trouvés tout seuls</li><li>Reprise et acompte, reste à payer</li></ul></article>
+      <article class="carte fonction revele" style="--c:#3b6fc4"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></div><h3>Documents</h3><ul><li>Bon de commande et facture numérotée</li><li>Cerfa officiels préremplis (cession, achat)</li><li>Aide-mémoire SIV pour ceux qui l'ont</li><li>Livre de police tenu automatiquement</li></ul></article>
+      <article class="carte fonction revele" style="--c:#8a5cc0"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-euro"/></svg></div><h3>Compta</h3><ul><li>Ventes, achats, frais par mois ou trimestre</li><li>Notes de frais : essence, repas, loyer…</li><li>TVA sur la marge estimée</li><li>Dossier PDF + Excel pour le comptable</li></ul></article>
+      <article class="carte fonction revele" style="--c:#0f1b2d"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Sécurité</h3><ul><li>Données enregistrées sur votre appareil</li><li>Sauvegarde automatique dans votre dossier</li><li>Rappel si vous oubliez de sauvegarder</li><li>À votre nom, avec votre logo</li></ul></article>
     </div>
   </div>
 </section>
 
-<section id="compta">
-  <div class="conteneur">
+<section id="compta" class="section section-blanche">
+  <div class="cadre">
     <div class="zoom">
       <div class="texte">
-        <h3>Le dossier du comptable, <span class="accent">en un clic.</span></h3>
-        <p>Choisissez le mois, le trimestre ou l'année : MyGarage Pro prépare tout ce que votre expert-comptable attend.</p>
-        <ul class="coches">
+        <h3 class="revele">Le dossier du comptable, <em>en un clic.</em></h3>
+        <p class="revele">Choisissez le mois, le trimestre ou l'année : MyGarage Pro prépare tout ce que votre expert-comptable attend.</p>
+        <ul class="coches revele">
           <li>Chiffre d'affaires, achats, frais et marge, véhicule par véhicule</li>
           <li>La liste de ce qui manque : facture non éditée, ticket à récupérer…</li>
           <li>Les notes de frais liées à une voiture comptent dans sa marge</li>
@@ -364,233 +134,184 @@
           <li>Un vrai fichier PDF et un export Excel, prêts à envoyer</li>
         </ul>
       </div>
-      <div>
-        <img class="capture ordi-seul" src="img/compta.jpg" alt="L'onglet Compta : chiffre d'affaires, marge, notes de frais, TVA estimée et pièces à réunir">
-        <div class="tel tel-seul"><img src="img/compta-mobile.jpg" alt="L'onglet Compta sur téléphone"></div>
+      <div class="visuel revele">
+        <div class="capture ordi-seul capture-zoom" data-grand="img/compta.jpg"><picture><source type="image/avif" srcset="img/opt/compta-800.avif 800w, img/opt/compta-1280.avif 1280w" sizes="(max-width: 1023px) 92vw, 580px"><img src="img/opt/compta-1280.webp" srcset="img/opt/compta-800.webp 800w, img/opt/compta-1280.webp 1280w" sizes="(max-width: 1023px) 92vw, 580px" width="1280" height="800" alt="L'onglet Compta : chiffre d'affaires, marge, notes de frais, TVA estimée et pièces à réunir" loading="lazy" decoding="async"></picture></div>
+        <div class="tel tel-seul capture-zoom" data-grand="img/compta-mobile.jpg"><picture><source type="image/avif" srcset="img/opt/compta-mobile-390.avif 390w, img/opt/compta-mobile-780.avif 780w" sizes="280px"><img src="img/opt/compta-mobile-780.webp" srcset="img/opt/compta-mobile-390.webp 390w, img/opt/compta-mobile-780.webp 780w" sizes="280px" width="390" height="844" alt="L'onglet Compta sur téléphone" loading="lazy" decoding="async"></picture></div>
       </div>
     </div>
 
     <div class="zoom inverse" id="documents">
       <div class="texte">
-        <h3>Les vrais Cerfa, <span class="accent">déjà remplis.</span></h3>
-        <p>Plus besoin de télécharger le formulaire et de tout recopier à la main : le certificat de cession (Cerfa 15776) et la déclaration d'achat (Cerfa 13751) sortent préremplis avec la voiture, le client et votre société.</p>
-        <ul class="coches">
+        <h3 class="revele">Les vrais Cerfa, <em>déjà remplis.</em></h3>
+        <p class="revele">Plus besoin de télécharger le formulaire et de tout recopier à la main : le certificat de cession (Cerfa 15776) et la déclaration d'achat (Cerfa 13751) sortent préremplis avec la voiture, le client et votre société.</p>
+        <ul class="coches revele">
           <li>Formulaires officiels, imprimables ou en PDF</li>
           <li>Bon de commande et facture avec reprise et acompte déduits</li>
           <li>Livre de police rempli automatiquement à chaque achat</li>
         </ul>
       </div>
-      <img class="capture" src="img/cerfa.jpg" alt="Le certificat de cession Cerfa 15776 prérempli">
+      <div class="visuel revele">
+        <div class="capture capture-zoom" data-grand="img/cerfa.jpg"><picture><source type="image/avif" srcset="img/opt/cerfa-800.avif 800w, img/opt/cerfa-1280.avif 1280w" sizes="(max-width: 1023px) 92vw, 580px"><img src="img/opt/cerfa-1280.webp" srcset="img/opt/cerfa-800.webp 800w, img/opt/cerfa-1280.webp 1280w" sizes="(max-width: 1023px) 92vw, 580px" width="1280" height="800" alt="Le certificat de cession Cerfa 15776 prérempli" loading="lazy" decoding="async"></picture></div>
+      </div>
     </div>
 
     <div class="zoom">
       <div class="texte">
-        <h3>Plus d'oubli à la <span class="accent">remise des clés.</span></h3>
-        <p>Pour chaque vente, une liste simple à cocher : HistoVec, contrôle technique, carte grise barrée, cession, facture, double des clés. Et le reste à payer se calcule tout seul, reprise et acompte déduits.</p>
-        <ul class="coches">
+        <h3 class="revele">Plus d'oubli à la <em>remise des clés.</em></h3>
+        <p class="revele">Pour chaque vente, une liste simple à cocher : HistoVec, contrôle technique, carte grise barrée, cession, facture, double des clés. Et le reste à payer se calcule tout seul, reprise et acompte déduits.</p>
+        <ul class="coches revele">
           <li>La fiche de la voiture reprise se crée en un clic</li>
           <li>Les papiers manquants apparaissent dans « Aujourd'hui »</li>
         </ul>
       </div>
-      <div class="duo">
-        <img class="photo" src="img/photo-cles.jpg" srcset="img/photo-cles-800.jpg 800w, img/photo-cles.jpg 1600w" sizes="(max-width: 920px) 100vw, 560px" alt="Le vendeur remet la clé à sa cliente devant la voiture, sur le parking du garage" loading="lazy">
-        <div class="tel"><img src="img/fiche-mobile.jpg" alt="La fiche d'un véhicule réservé : reste à payer et liste avant de remettre les clés"></div>
+      <div class="duo revele">
+        <div class="photo-cadre"><picture><source type="image/avif" srcset="img/opt/photo-cles-800.avif 800w, img/opt/photo-cles-1600.avif 1600w" sizes="(max-width: 1023px) 92vw, 560px"><img class="photo" src="img/opt/photo-cles-1600.webp" srcset="img/opt/photo-cles-800.webp 800w, img/opt/photo-cles-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 560px" width="1600" height="900" alt="Le vendeur remet la clé à sa cliente devant la voiture, sur le parking du garage" loading="lazy" decoding="async"></picture></div>
+        <div class="tel capture-zoom" data-grand="img/fiche-mobile.jpg"><picture><source type="image/avif" srcset="img/opt/fiche-mobile-390.avif 390w, img/opt/fiche-mobile-780.avif 780w" sizes="180px"><img src="img/opt/fiche-mobile-780.webp" srcset="img/opt/fiche-mobile-390.webp 390w, img/opt/fiche-mobile-780.webp 780w" sizes="180px" width="390" height="844" alt="La fiche d'un véhicule réservé : reste à payer et liste avant de remettre les clés" loading="lazy" decoding="async"></picture></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sombre">
-  <div class="conteneur">
-    <h2 class="centre">Avec ou sans <span class="accent">accès SIV</span></h2>
-    <p class="chapo centre" style="margin-left:auto;margin-right:auto">Chaque garage travaille à sa façon. MyGarage Pro s'adapte.</p>
+<section class="section sombre">
+  <div class="cadre">
+    <div class="centre">
+      <h2 class="titre-section revele">Avec ou sans <em>accès SIV</em></h2>
+      <p class="chapo revele">Chaque garage travaille à sa façon. MyGarage Pro s'adapte.</p>
+    </div>
     <div class="deux-choix">
-      <div class="choix"><h3><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg> Pas encore habilité SIV ?</h3><p>Imprimez les Cerfa officiels préremplis, faites-les signer, c'est réglé. Aucune ressaisie.</p></div>
-      <div class="choix"><h3><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg> Vous avez le SIV ?</h3><p>Un aide-mémoire reprend toutes les informations à saisir dans le SIV, et vous gardez le numéro de récépissé et le code de cession dans la fiche du véhicule.</p></div>
+      <article class="choix revele"><h3><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg> Pas encore habilité SIV ?</h3><p>Imprimez les Cerfa officiels préremplis, faites-les signer, c'est réglé. Aucune ressaisie.</p></article>
+      <article class="choix revele"><h3><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg> Vous avez le SIV ?</h3><p>Un aide-mémoire reprend toutes les informations à saisir dans le SIV, et vous gardez le numéro de récépissé et le code de cession dans la fiche du véhicule.</p></article>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="conteneur">
+<section class="section section-serree">
+  <div class="cadre">
     <div class="confiance">
-      <div class="point"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></div><h3>Synchronisé partout</h3><p>Ordinateur, téléphone et tablette à jour en quelques secondes. Données hébergées en Europe, rien que pour vous.</p></div>
-      <div class="point"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-folder-sync"/></svg></div><h3>Sauvegarde automatique</h3><p>Une copie par jour dans le dossier de votre choix (OneDrive, clé USB…).</p></div>
-      <div class="point"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></div><h3>À votre image</h3><p>Le nom et le logo de votre garage, en haut de l'appli et sur vos documents.</p></div>
-      <div class="point"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg></div><h3>Partout</h3><p>Sur l'ordinateur du bureau comme sur le téléphone, même sans Internet.</p></div>
+      <article class="point revele"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></div><h3>Synchronisé partout</h3><p>Ordinateur, téléphone et tablette à jour en quelques secondes. Données hébergées en Europe, rien que pour vous.</p></article>
+      <article class="point revele"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-folder-sync"/></svg></div><h3>Sauvegarde automatique</h3><p>Une copie par jour dans le dossier de votre choix (OneDrive, clé USB…).</p></article>
+      <article class="point revele"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></div><h3>À votre image</h3><p>Le nom et le logo de votre garage, en haut de l'appli et sur vos documents.</p></article>
+      <article class="point revele"><div class="tuile"><svg class="ic" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg></div><h3>Partout</h3><p>Sur l'ordinateur du bureau comme sur le téléphone, même sans Internet.</p></article>
     </div>
   </div>
 </section>
 
-<section class="blanc">
-  <div class="conteneur centre">
-    <h2>Prêt en <span class="accent">3 étapes</span></h2>
-    <p class="chapo">Rien de technique : vous commencez tout de suite, et on vous aide si besoin.</p>
-    <img class="photo bandeau" src="img/photo-garagiste.jpg" srcset="img/photo-garagiste-800.jpg 800w, img/photo-garagiste.jpg 1600w" sizes="(max-width: 920px) 100vw, 1100px" alt="Un garagiste souriant à son bureau, devant son ordinateur, avec les voitures du parc derrière la vitre" loading="lazy">
-    <div class="etapes">
-      <div class="etape"><h3>Vous l'ouvrez</h3><p>Accès immédiat après l'inscription, sur ordinateur et téléphone, comme une application. On vous aide si besoin.</p></div>
-      <div class="etape"><h3>Vous la personnalisez</h3><p>Nom, adresse, SIRET et logo : vos documents sont à votre nom. Votre fichier clients Excel s'importe en un clic.</p></div>
-      <div class="etape"><h3>Vous travaillez</h3><p>Chaque achat, vente ou ticket se note en quelques secondes. En fin de mois, le dossier du comptable est prêt.</p></div>
-    </div>
+<section class="section section-blanche">
+  <div class="cadre centre">
+    <h2 class="titre-section revele">Prêt en <em>3 étapes</em></h2>
+    <p class="chapo revele">Rien de technique : vous commencez tout de suite, et on vous aide si besoin.</p>
+    <div class="photo-cadre bandeau revele"><picture><source type="image/avif" srcset="img/opt/photo-garagiste-800.avif 800w, img/opt/photo-garagiste-1600.avif 1600w" sizes="(max-width: 1023px) 92vw, 1200px"><img class="photo parallaxe" src="img/opt/photo-garagiste-1600.webp" srcset="img/opt/photo-garagiste-800.webp 800w, img/opt/photo-garagiste-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 1200px" width="1600" height="900" alt="Un garagiste souriant à son bureau, devant son ordinateur, avec les voitures du parc derrière la vitre" loading="lazy" decoding="async"></picture></div>
+    <ol class="etapes">
+      <li class="etape revele"><h3>Vous l'ouvrez</h3><p>Accès immédiat après l'inscription, sur ordinateur et téléphone, comme une application. On vous aide si besoin.</p></li>
+      <li class="etape revele"><h3>Vous la personnalisez</h3><p>Nom, adresse, SIRET et logo : vos documents sont à votre nom. Votre fichier clients Excel s'importe en un clic.</p></li>
+      <li class="etape revele"><h3>Vous travaillez</h3><p>Chaque achat, vente ou ticket se note en quelques secondes. En fin de mois, le dossier du comptable est prêt.</p></li>
+    </ol>
   </div>
 </section>
 
-<section id="demo" class="sombre">
-  <div class="conteneur centre">
-    <h2>Essayez-la <span class="accent">tout de suite</span></h2>
-    <p class="chapo">Pas besoin de nous appeler ni de vous inscrire : la démo s'ouvre dans votre navigateur, sur ordinateur ou téléphone.</p>
+<section id="demo" class="section sombre">
+  <div class="cadre centre">
+    <h2 class="titre-section revele">Essayez-la <em>tout de suite</em></h2>
+    <p class="chapo revele">Pas besoin de nous appeler ni de vous inscrire : la démo s'ouvre dans votre navigateur, sur ordinateur ou téléphone.</p>
     <div class="demo-points">
-      <div><b><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> 28 clients fictifs</b><p>Acheteurs, vendeurs, rappels en retard : l'écran Aujourd'hui est déjà rempli.</p></div>
-      <div><b><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg> Un vrai stock</b><p>Véhicules, frais, marges, Cerfa préremplis et livre de police à manipuler librement.</p></div>
-      <div><b><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> Sans risque</b><p>Cliquez partout, ajoutez, modifiez : tout est fictif. Une fois abonné, l'appli repart vierge pour vos vrais clients.</p></div>
+      <article class="revele"><b><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> <span class="compteur" data-cible="28">28</span> clients fictifs</b><p>Acheteurs, vendeurs, rappels en retard : l'écran Aujourd'hui est déjà rempli.</p></article>
+      <article class="revele"><b><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg> Un vrai stock</b><p>Véhicules, frais, marges, Cerfa préremplis et livre de police à manipuler librement.</p></article>
+      <article class="revele"><b><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> Sans risque</b><p>Cliquez partout, ajoutez, modifiez : tout est fictif. Une fois abonné, l'appli repart vierge pour vos vrais clients.</p></article>
     </div>
-    <a class="bouton plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Ouvrir la démo</a>
-    <p class="demo-note">Un bandeau jaune « MODE TEST » rappelle que vous êtes dans la démo. Pour démarrer pour de vrai : « Essayer 1 mois gratuit » ci-dessous.</p>
+    <a class="btn btn-plein aimant revele" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Ouvrir la démo</span></a>
+    <p class="demo-note revele">Un bandeau jaune « MODE TEST » rappelle que vous êtes dans la démo. Pour démarrer pour de vrai : « Essayer 1 mois gratuit » ci-dessous.</p>
   </div>
 </section>
 
-<section id="tarifs">
-  <div class="conteneur centre">
-    <h2>Un prix simple, <span class="accent">tout compris.</span></h2>
-    <p class="chapo">Toutes les fonctions, quelle que soit la taille de votre garage. Sans engagement.</p>
-    <p class="lancement"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> <b>Tarif de lancement</b> · garanti tant que vous restez abonné</p>
+<section id="tarifs" class="section">
+  <div class="cadre centre">
+    <h2 class="titre-section revele">Un prix simple, <em>tout compris.</em></h2>
+    <p class="chapo revele">Toutes les fonctions, quelle que soit la taille de votre garage. Sans engagement.</p>
+    <p class="lancement revele"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> <b>Tarif de lancement</b> · garanti tant que vous restez abonné</p>
     <div class="tarifs">
-      <div class="tarif">
+      <article class="tarif revele">
         <h3>Mensuel</h3>
         <div class="prix">29 €<small> / mois</small></div>
         <p class="garanti">Prix bloqué tant que vous restez abonné</p>
         <p class="sous">Sans engagement, résiliable à tout moment.</p>
         <ul class="coches"><li>Toutes les fonctions</li><li>Ordinateur, téléphone et tablette synchronisés</li><li>Mises à jour incluses</li></ul>
-        <a class="bouton contour pleine-largeur" id="payerMois" href="#" target="_blank" rel="noopener">Essayer 1 mois gratuit</a>
-      </div>
-      <div class="tarif vedette">
+        <a class="btn btn-contour pleine-largeur" id="payerMois" href="#" target="_blank" rel="noopener"><span>Essayer 1 mois gratuit</span></a>
+      </article>
+      <article class="tarif vedette revele">
         <span class="badge">2 mois offerts</span>
         <h3>Annuel</h3>
         <div class="prix">290 €<small> / an</small></div>
         <p class="garanti">Prix bloqué tant que vous restez abonné</p>
         <p class="sous">Soit environ 24 € par mois.</p>
         <ul class="coches"><li>Toutes les fonctions</li><li>Ordinateur, téléphone et tablette synchronisés</li><li>Mises à jour incluses</li></ul>
-        <a class="bouton plein pleine-largeur" id="payerAn" href="#" target="_blank" rel="noopener">Essayer 1 mois gratuit</a>
-      </div>
+        <a class="btn btn-plein pleine-largeur" id="payerAn" href="#" target="_blank" rel="noopener"><span>Essayer 1 mois gratuit</span></a>
+      </article>
     </div>
-    <p class="tarifs-note"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Offre de lancement : <b>1 mois d'essai gratuit</b> et <b>mise en route offerte</b> (installation, personnalisation, import de votre fichier clients).</p>
+    <p class="tarifs-note revele"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Offre de lancement : <b>1 mois d'essai gratuit</b> et <b>mise en route offerte</b> (installation, personnalisation, import de votre fichier clients).</p>
     <p class="tarifs-legal">Moyen de paiement demandé à l’inscription (carte bancaire, PayPal…), aucun prélèvement pendant le mois d’essai, résiliable à tout moment sur simple e-mail. Paiement sécurisé par Stripe. <a href="cgv.html">Conditions générales de vente</a>.<br>Prix nets : TVA non applicable, art. 293 B du CGI. Tarif de lancement : le prix de votre inscription reste le même tant que vous ne résiliez pas.</p>
   </div>
 </section>
 
-<section id="contact" class="sombre">
-  <div class="conteneur contact">
+<section id="contact" class="section sombre">
+  <div class="cadre contact">
     <div class="infos">
-      <h2>Demandez votre <span class="accent">démo gratuite</span></h2>
-      <p>Vous préférez qu'on vous la montre ? On vous présente l'appli sur vos propres situations, au garage ou à distance. Et pour la découvrir seul, la démo en direct est ouverte à tous, sans inscription.</p>
-      <div class="liens">
-        <a class="bouton plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Essayer la démo en direct</a>
-        <a class="bouton wa" id="lienWhatsapp" href="#" hidden><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Écrire sur WhatsApp</a>
-        <a class="mail" href="mailto:mrdigitalsolutions.pro@gmail.com?subject=D%C3%A9mo%20MyGarage%20Pro"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> mrdigitalsolutions.pro@gmail.com</a>
+      <h2 class="titre-section revele">Demandez votre <em>démo gratuite</em></h2>
+      <p class="revele">Vous préférez qu'on vous la montre ? On vous présente l'appli sur vos propres situations, au garage ou à distance. Et pour la découvrir seul, la démo en direct est ouverte à tous, sans inscription.</p>
+      <div class="liens revele">
+        <a class="btn btn-plein" href="https://mrdigital-solutions.github.io/mygaragepro/?test" target="_blank" rel="noopener"><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Essayer la démo en direct</span></a>
+        <a class="btn btn-wa" id="lienWhatsapp" href="https://wa.me/33668139751" target="_blank" rel="noopener"><span><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Écrire sur WhatsApp</span></a>
+        <a class="mail lien-souligne" href="mailto:contact@mrdigitalsolutions.fr?subject=D%C3%A9mo%20MyGarage%20Pro"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> contact@mrdigitalsolutions.fr</a>
       </div>
     </div>
-    <form class="demande" id="formDemande">
+    <form class="demande revele" id="formDemande">
       <label>Votre nom<input name="nom" required autocomplete="name"></label>
       <label>Nom du garage<input name="garage" required autocomplete="organization"></label>
       <label>Téléphone<input name="tel" type="tel" required autocomplete="tel"></label>
       <label>Ville<input name="ville" autocomplete="address-level2"></label>
       <label class="large">Votre message (facultatif)<textarea name="message" rows="3" placeholder="Ex. : je vends surtout des ex-taxis, je n'ai pas encore le SIV…"></textarea></label>
-      <button class="bouton plein large" type="submit">Envoyer ma demande</button>
+      <button class="btn btn-plein large" type="submit"><span>Envoyer ma demande</span></button>
       <p class="note">Vos coordonnées servent uniquement à vous recontacter pour la démonstration. <a href="confidentialite.html">Confidentialité</a></p>
     </form>
   </div>
 </section>
 
-<section id="faq">
-  <div class="conteneur">
-    <h2 class="centre">Questions fréquentes</h2>
+<section id="faq" class="section">
+  <div class="cadre">
+    <h2 class="titre-section centre revele">Questions fréquentes</h2>
     <div class="faq">
-      <details><summary>Faut-il Internet pour l'utiliser ?</summary><p>Non. Une fois installée, l'application fonctionne même sans connexion. Avec la synchronisation, tout se remet à jour sur vos autres appareils dès que le réseau revient.</p></details>
-      <details><summary>Je travaille sur l'ordinateur et sur le téléphone, c'est synchronisé ?</summary><p>Oui. Activez la synchronisation une fois sur chaque appareil (un code arrive sur l'e-mail de votre abonnement) : un client ajouté au bureau apparaît sur votre téléphone en quelques secondes, et inversement. Vos données sont hébergées en Europe et ne sont utilisées à rien d'autre.</p></details>
-      <details><summary>Et si mon ordinateur tombe en panne ?</summary><p>Activez la sauvegarde automatique dans un dossier (OneDrive, Google Drive, clé USB) : une copie complète y est rangée chaque jour. L'application vous prévient si aucune sauvegarde n'a été faite depuis une semaine. Une sauvegarde se restaure en deux clics sur un autre appareil. Et si la synchronisation est activée, il suffit de connecter le nouvel appareil : tout revient.</p></details>
-      <details><summary>Est-ce que ça remplace mon comptable ?</summary><p>Non : MyGarage Pro prépare et range tout ce dont il a besoin (ventes, achats, frais, notes de frais, TVA estimée), ce qui lui fait gagner du temps — et à vous aussi. Les déclarations restent faites par votre expert-comptable.</p></details>
-      <details><summary>Je n'ai pas l'habilitation SIV, ça marche quand même ?</summary><p>Oui. Vous imprimez les Cerfa officiels préremplis. Si vous obtenez le SIV plus tard, l'aide-mémoire SIV est déjà prêt.</p></details>
-      <details><summary>Je vends surtout des ex-taxis, c'est adapté ?</summary><p>Oui, c'est même né dans un garage qui en revend beaucoup : suivi de la dépose (lumineux, taximètre, terminal, marquage), contrôle de la batterie hybride, provenance ex-taxi / ex-VTC / flotte / reprise.</p></details>
-      <details><summary>Mon fichier clients est dans Excel, je dois tout ressaisir ?</summary><p>Non, il s'importe directement (.xlsx ou .csv). Les numéros en double ne sont pas ajoutés deux fois.</p></details>
-      <details><summary>Que se passe-t-il après mon inscription ?</summary><p>Vous avez accès tout de suite : après l'inscription, vous arrivez directement dans l'application. Saisissez l'adresse e-mail utilisée lors de l'inscription : c'est activé, et l'appli est vierge, prête pour vos clients. Vous ajoutez vous-même le nom, l'adresse, le SIRET et le logo du garage dans l'onglet Documents. Si vous préférez, on s'occupe de l'installation et de l'import de votre fichier clients avec vous, gratuitement. Rien n'est prélevé pendant le mois d'essai.</p></details>
-      <details><summary>Comment résilier ?</summary><p>Par simple e-mail à mrdigitalsolutions.pro@gmail.com, à tout moment. Si vous résiliez pendant le mois d'essai, vous ne payez rien. Après résiliation, l'appli reste consultable : vos fiches restent sur votre appareil.</p></details>
-      <details><summary>Le prix change selon la taille du garage ?</summary><p>Non, c'est le même prix pour tous, avec toutes les fonctions. Pas de frais cachés.</p></details>
+      <details class="revele"><summary>Faut-il Internet pour l'utiliser ?</summary><p>Non. Une fois installée, l'application fonctionne même sans connexion. Avec la synchronisation, tout se remet à jour sur vos autres appareils dès que le réseau revient.</p></details>
+      <details class="revele"><summary>Je travaille sur l'ordinateur et sur le téléphone, c'est synchronisé ?</summary><p>Oui. Activez la synchronisation une fois sur chaque appareil (un code arrive sur l'e-mail de votre abonnement) : un client ajouté au bureau apparaît sur votre téléphone en quelques secondes, et inversement. Vos données sont hébergées en Europe et ne sont utilisées à rien d'autre.</p></details>
+      <details class="revele"><summary>Et si mon ordinateur tombe en panne ?</summary><p>Activez la sauvegarde automatique dans un dossier (OneDrive, Google Drive, clé USB) : une copie complète y est rangée chaque jour. L'application vous prévient si aucune sauvegarde n'a été faite depuis une semaine. Une sauvegarde se restaure en deux clics sur un autre appareil. Et si la synchronisation est activée, il suffit de connecter le nouvel appareil : tout revient.</p></details>
+      <details class="revele"><summary>Est-ce que ça remplace mon comptable ?</summary><p>Non : MyGarage Pro prépare et range tout ce dont il a besoin (ventes, achats, frais, notes de frais, TVA estimée), ce qui lui fait gagner du temps — et à vous aussi. Les déclarations restent faites par votre expert-comptable.</p></details>
+      <details class="revele"><summary>Je n'ai pas l'habilitation SIV, ça marche quand même ?</summary><p>Oui. Vous imprimez les Cerfa officiels préremplis. Si vous obtenez le SIV plus tard, l'aide-mémoire SIV est déjà prêt.</p></details>
+      <details class="revele"><summary>Je vends surtout des ex-taxis, c'est adapté ?</summary><p>Oui, c'est même né dans un garage qui en revend beaucoup : suivi de la dépose (lumineux, taximètre, terminal, marquage), contrôle de la batterie hybride, provenance ex-taxi / ex-VTC / flotte / reprise.</p></details>
+      <details class="revele"><summary>Mon fichier clients est dans Excel, je dois tout ressaisir ?</summary><p>Non, il s'importe directement (.xlsx ou .csv). Les numéros en double ne sont pas ajoutés deux fois.</p></details>
+      <details class="revele"><summary>Que se passe-t-il après mon inscription ?</summary><p>Vous avez accès tout de suite : après l'inscription, vous arrivez directement dans l'application. Saisissez l'adresse e-mail utilisée lors de l'inscription : c'est activé, et l'appli est vierge, prête pour vos clients. Vous ajoutez vous-même le nom, l'adresse, le SIRET et le logo du garage dans l'onglet Documents. Si vous préférez, on s'occupe de l'installation et de l'import de votre fichier clients avec vous, gratuitement. Rien n'est prélevé pendant le mois d'essai.</p></details>
+      <details class="revele"><summary>Comment résilier ?</summary><p>Par simple e-mail à contact@mrdigitalsolutions.fr, à tout moment. Si vous résiliez pendant le mois d'essai, vous ne payez rien. Après résiliation, l'appli reste consultable : vos fiches restent sur votre appareil.</p></details>
+      <details class="revele"><summary>Le prix change selon la taille du garage ?</summary><p>Non, c'est le même prix pour tous, avec toutes les fonctions. Pas de frais cachés.</p></details>
     </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="conteneur pied">
-    <div class="pied-marque">
-      <a class="marque" href="#"><img src="img/icon-192.png" alt=""><span class="marque-nom"><span class="marque-l1">MYGARAGE <span class="accent">PRO</span></span><span class="marque-l2">GESTION DU GARAGE</span></span></a>
-      <p>La gestion complète du garage VO.<br>Conçue et éditée par <b>MR Digital Solutions</b><br>SIREN 834 059 453</p>
+<footer class="pied">
+  <div class="mot-geant" aria-hidden="true"><span><b>MYGARAGE</b><i>PRO</i></span></div>
+  <div class="cadre">
+    <div class="pied-barre">
+      <a class="marque" href="#"><img src="img/icon-192.png" alt="" width="40" height="40" loading="lazy"><span class="marque-nom"><span class="marque-l1">MYGARAGE <span>PRO</span></span><span class="marque-l2">GESTION DU GARAGE</span></span></a>
+      <nav class="pied-liens" aria-label="Liens du pied de page">
+        <a class="lien-souligne" href="https://mrdigital-solutions.github.io/mygaragepro/">Déjà client ? Ouvrir l’appli</a>
+        <a class="lien-souligne" href="mentions-legales.html">Mentions légales</a>
+        <a class="lien-souligne" href="cgv.html">CGV</a>
+        <a class="lien-souligne" href="confidentialite.html">Confidentialité</a>
+      </nav>
     </div>
-    <nav class="pied-liens">
-      <a href="https://mrdigital-solutions.github.io/mygaragepro/">Déjà client ? Ouvrir l’appli</a>
-      <a href="mentions-legales.html">Mentions légales</a>
-      <a href="cgv.html">Conditions générales de vente</a>
-      <a href="confidentialite.html">Confidentialité</a>
-    </nav>
+    <p class="pied-bas">La gestion complète du garage VO, conçue et éditée par <a class="lien-souligne" href="https://mrdigitalsolutions.fr/">MR Digital Solutions</a> · SIREN 834 059 453<br>© 2026 MR Digital Solutions – tous droits réservés · Captures réalisées avec des données fictives.</p>
   </div>
-  <div class="conteneur pied-bas">© 2026 MR Digital Solutions – tous droits réservés · Captures réalisées avec des données fictives.</div>
 </footer>
 
-<script>
-  /* Coordonnées de contact : mettre le numéro WhatsApp au format international, sans + ni espaces (ex. 33612345678). */
-  const CONTACT = { email: 'mrdigitalsolutions.pro@gmail.com', whatsapp: '33668139751' };
-  // Liens de paiement Stripe (réels, essai de 30 jours)
-  const PAIEMENT = {
-    mois: 'https://buy.stripe.com/aFa7sLebU4FN7nY7lq4sE06',
-    an: 'https://buy.stripe.com/aFa14n3xg3BJ23EaxC4sE07',
-  };
-  document.getElementById('payerMois').href = PAIEMENT.mois;
-  document.getElementById('payerAn').href = PAIEMENT.an;
+<a class="flottant-wa" href="https://wa.me/33668139751?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20MyGarage%20Pro." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg></a>
 
-  const wa = document.getElementById('lienWhatsapp');
-  if (CONTACT.whatsapp) {
-    wa.href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Bonjour, je souhaite une démo de MyGarage Pro.')}`;
-    wa.target = '_blank'; wa.rel = 'noopener'; wa.hidden = false;
-  }
-
-  // Le formulaire prépare le message (WhatsApp si un numéro est configuré, sinon e-mail) : aucune donnée n'est envoyée à un serveur.
-  document.getElementById('formDemande').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = e.target.elements;
-    const texte = `Demande de démo MyGarage Pro\nNom : ${f.nom.value}\nGarage : ${f.garage.value}\nTéléphone : ${f.tel.value}\nVille : ${f.ville.value}\n${f.message.value}`;
-    if (CONTACT.whatsapp) window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(texte)}`, '_blank', 'noopener');
-    else location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Démo MyGarage Pro – ' + f.garage.value)}&body=${encodeURIComponent(texte)}`;
-  });
-</script>
-<script>
-// Bouton Démo du haut : visible quand ceux de l'accueil ne le sont plus
-(() => {
-  const haut = document.querySelector('.haut'), actions = document.querySelector('.heros .actions');
-  if (!haut || !actions || !('IntersectionObserver' in window)) { haut && haut.classList.add('bouton-visible'); return; }
-  new IntersectionObserver(([e]) => haut.classList.toggle('bouton-visible', !e.isIntersecting)).observe(actions);
-})();
-</script>
-<script>
-// Captures d'écran : clic = ouverture en grand
-(() => {
-  const imgs = document.querySelectorAll('.ecrans .ordi, .tel img, .zoom .capture, .sync-ordi');
-  function ouvrir(img) {
-    const f = document.createElement('div');
-    f.className = 'agrandi' + (img.closest('.tel') ? ' mobile' : '');
-    f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', img.alt || 'Capture');
-    f.innerHTML = '<button type="button" aria-label="Fermer">×</button>';
-    const g = new Image(); g.src = img.currentSrc || img.src; g.alt = img.alt; f.appendChild(g);
-    const fermer = () => { f.classList.remove('ouvert'); document.removeEventListener('keydown', clavier); setTimeout(() => f.remove(), 200); };
-    const clavier = (e) => { if (e.key === 'Escape') fermer(); };
-    f.addEventListener('click', fermer); document.addEventListener('keydown', clavier);
-    document.body.appendChild(f); requestAnimationFrame(() => f.classList.add('ouvert'));
-  }
-  imgs.forEach((img) => {
-    const cible = img.closest('.tel') || img;
-    cible.tabIndex = 0; cible.setAttribute('role', 'button'); cible.title = 'Agrandir';
-    cible.addEventListener('click', () => ouvrir(img));
-    cible.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(img); } });
-  });
-})();
-</script>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>
