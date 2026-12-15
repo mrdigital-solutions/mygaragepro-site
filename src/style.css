@@ -200,6 +200,20 @@ em { font-style: normal; color: var(--turquoise-fonce); }
 }
 @media (max-width: 1023px) { .ordi-seul { display: none; } }
 
+/* ───── Employés : la même page, vue par le propriétaire et par l'employé ───── */
+.vues { display: grid; gap: 34px 28px; margin-bottom: 28px; }
+@media (min-width: 900px) { .vues { grid-template-columns: 1fr 1fr; } }
+.vue { margin: 0; }
+.vue figcaption { margin: 0 0 12px; color: var(--gris); font-size: 1.05rem; }
+.vue figcaption b { display: inline-block; margin-right: 6px; padding: 5px 14px; border-radius: 999px; background: var(--nuit); color: #fff; font-weight: 600; }
+.vue-emp figcaption b { background: var(--turquoise); color: #042f2e; }
+.vue-ecran { border-radius: 16px; overflow: hidden; border: 1px solid var(--ligne); background: #fff; box-shadow: 0 34px 70px -34px rgba(15,27,45,.45); }
+.vue-emp .vue-ecran { border-color: var(--turquoise); }
+.acces { display: grid; gap: 18px; }
+@media (min-width: 820px) { .acces { grid-template-columns: repeat(3, 1fr); } }
+.acces-note { margin: 26px 0 0; text-align: center; color: var(--gris); }
+.acces-note a { color: var(--turquoise-fonce); font-weight: 600; }
+
 /* ───── SIV ───── */
 .deux-choix { display: grid; gap: 18px; }
 @media (min-width: 820px) { .deux-choix { grid-template-columns: 1fr 1fr; } }
