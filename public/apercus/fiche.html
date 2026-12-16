@@ -1,0 +1,24 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>MyGarage Pro · Démonstration</title><link rel="stylesheet" href="appli.css"><body inert class="theme-mgp"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></symbol></svg><dialog id="dlgVehicule" style="width:min(760px,97vw)" open="">
+  <form method="dialog" id="formVehicule">
+    <div class="d-tete"><h2 id="titreVehicule">Toyota C-HR 1.8 Hybride Distinctive</h2><button class="btn" value="annuler" formnovalidate="" title="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+    <div class="d-corps"><fieldset class="bloc"><legend>Réservation</legend><div class="grille g3">          <label class="vente-privee">Acompte versé (€)<input name="acompte" value="1000" type="number" min="0" step="50" inputmode="numeric"></label>
+          <label class="vente-privee">Date de l'acompte<input name="dateAcompte" value="2026-12-15" type="date"></label>
+          <label class="vente-privee">Paiement de l'acompte
+            <select name="paiementAcompte"><option value="">—</option><option selected>Virement</option><option>Chèque de banque</option><option>Chèque</option><option>Espèces</option><option>Carte bancaire</option></select>
+          </label></div></fieldset><div class="bilan" id="resteV"><span>Prix : <b>16 900 €</b></span><span>Acompte reçu : <b>− 1 000 €</b></span><span>Reste à payer : <b>15 900 €</b></span></div><fieldset class="bloc c c-cles" id="blocChecklist">
+        <legend><svg class="ic" aria-hidden="true"><use href="#i-key-round"></use></svg> Avant de remettre les clés <span class="note" id="etatChecklist">– 3/6 fait</span></legend>
+        <label class="case"><input type="checkbox" name="chkHistovec" checked=""> Certificat de situation administrative (HistoVec) de moins de 15 jours remis</label>
+        <label class="case"><input type="checkbox" name="chkCT" checked=""> Contrôle technique de moins de 6 mois remis</label>
+        <label class="case"><input type="checkbox" name="chkCarteGrise" checked=""> Carte grise barrée, datée et signée (« vendu le … à … h »)</label>
+        <label class="case"><input type="checkbox" name="chkCession"> Certificat de cession signé (ou code de cession SIV remis)</label>
+        <label class="case"><input type="checkbox" name="chkFacture"> Facture remise et paiement complet reçu</label>
+        <label class="case"><input type="checkbox" name="chkCles"> Double des clés, carnet d'entretien et notice remis</label>
+      </fieldset></div>
+    <div class="d-pied">
+      <button type="button" class="btn danger proprio" id="btnSupprimerV">Supprimer</button>
+      <span class="espace"></span>
+      <button class="btn" value="annuler" formnovalidate="">Annuler</button>
+      <button class="btn primaire" value="ok">Enregistrer</button>
+    </div>
+  </form>
+</dialog></body></html>

@@ -1,0 +1,127 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>MyGarage Pro · Démonstration</title><link rel="stylesheet" href="appli.css"><body inert class="theme-mgp"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12"></path><path d="M4 14h9"></path><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"></path></symbol><symbol id="i-user-search" viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"></circle><path d="M10.3 15H7a4 4 0 0 0-4 4v2"></path><circle cx="17" cy="17" r="3"></circle><path d="m21 21-1.9-1.9"></path></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol></svg><header>
+  <div class="barre">
+    <h1 class="logo" id="logoApp" title="Garage du Centre – MyGarage Pro">
+      <img class="voiture defaut" id="imgLogo" src="../img/icon-192.png" alt="" width="480" height="138">
+      <span class="sep-or"></span>
+      <span class="marque"><span class="elite long" id="ligne1">GARAGE DU CENTRE</span></span>
+    </h1>
+    <input id="recherche" aria-label="Rechercher dans les fiches" type="search" placeholder="Marque, modèle, immatriculation…" autocomplete="off">
+    <button class="prive" id="btnPrive" title="Où sont enregistrées les données ?"><svg class="ic" aria-hidden="true"><use href="#i-lock"></use></svg> <span>Données privées<small>enregistrées sur cet appareil</small></span></button>
+    
+    <button class="btn discret" id="btnMenu" aria-label="Paramètres" title="Paramètres : ma société, abonnement, import, sauvegardes"><svg class="ic" aria-hidden="true"><use href="#i-settings"></use></svg> <span id="btnMenuTexte">Paramètres</span></button>
+  </div>
+</header><main>
+  <div class="commandes"><nav class="onglets" id="onglets" aria-label="Rubriques">
+    <button class="onglet" data-vue="aujourdhui" aria-current="false"><svg class="ic" aria-hidden="true"><use href="#i-house"></use></svg> Aujourd'hui</button>
+    <button class="onglet" data-vue="clients" aria-current="false"><svg class="ic" aria-hidden="true"><use href="#i-users"></use></svg> Clients</button>
+    <button class="onglet actif" data-vue="vehicules" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-car"></use></svg> Véhicules</button>
+    <button class="onglet" data-vue="documents" aria-current="false"><svg class="ic" aria-hidden="true"><use href="#i-file-text"></use></svg> Documents</button>
+    <button class="onglet" data-vue="compta" aria-current="false"><svg class="ic" aria-hidden="true"><use href="#i-euro"></use></svg> Compta</button>
+  </nav><button class="btn primaire" id="btnAjouter" aria-label="Nouveau véhicule"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg> Nouveau véhicule</button></div>
+  
+
+  
+
+  <section id="vueVehicules">
+    <div class="chiffres" id="chiffresStock">
+    <div class="chiffre"><b>9</b><span>véhicules en stock</span></div>
+    <div class="chiffre"><b>97 663,10 €</b><span>argent immobilisé (achat + frais)</span></div>
+    <div class="chiffre"><b class="marge-pos">30 536,90 €</b><span>marge prévue sur le stock</span></div>
+    <div class="chiffre"><b>1 · <span class="marge-pos">2 120 €</span></b><span>vendus ce mois · marge</span></div>
+    <div class="chiffre"><b>18 j</b><span>durée moyenne en stock</span></div></div>
+    <div class="filtres" id="filtresV">
+      <button class="puce actif" data-statut="stock">En stock</button>
+      <button class="puce" data-statut="a-acheter">À acheter</button>
+      <button class="puce" data-statut="preparation">En préparation</button>
+      <button class="puce" data-statut="en-vente">En vente</button>
+      <button class="puce" data-statut="reserve">Réservés</button>
+      <button class="puce" data-statut="vendu">Vendus</button>
+      <button class="puce" data-statut="tous">Tous</button>
+      <span class="compteur" id="compteurV">9 véhicules</span>
+    </div>
+    <div class="liste" id="listeV" data-critere="stock|" data-page="0"><div class="client vehicule v-preparation" data-id="vtest8">
+      <div><span class="titre" data-action="ouvrirV">Volkswagen Golf 7 2.0 TDI 150 Carat DSG</span> <span class="badge s-preparation">En préparation</span> <span class="badge b-prov">Reprise client</span></div>
+      <div class="actions">
+        <button class="btn-interesses" data-action="interesses" title="Acheteurs qui cherchent ce type de véhicule"><svg class="ic" aria-hidden="true"><use href="#i-user-search"></use></svg> 3 acheteurs</button>
+        
+        <button class="btn" data-action="ouvrirV" aria-label="Modifier la fiche véhicule" title="Ouvrir la fiche"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <div class="infos"><span>2018</span><span>112 000 km</span><span>Diesel</span><span>Automatique</span><span>JQ-396-ZB</span></div>
+      <div class="prix-ligne"><span>Achat <b>10 900 €</b></span><span>Frais <b>409 €</b></span><span>Vente <b>14 200 €</b></span><span>Marge <b class="marge-pos">2 891 €</b></span><span>En stock depuis <b>3 j</b></span></div>
+    </div><div class="client vehicule v-preparation" data-id="vtest1">
+      <div><span class="titre" data-action="ouvrirV">Toyota Prius+ 1.8 Hybride 7 places</span> <span class="badge s-preparation">En préparation</span> <span class="badge b-prov">Ex-taxi</span> <span class="badge b-retard">Dépose taxi : 2 à faire</span></div>
+      <div class="actions">
+        <button class="btn-interesses" data-action="interesses" title="Acheteurs qui cherchent ce type de véhicule"><svg class="ic" aria-hidden="true"><use href="#i-user-search"></use></svg> 1 acheteur</button>
+        
+        <button class="btn" data-action="ouvrirV" aria-label="Modifier la fiche véhicule" title="Ouvrir la fiche"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <div class="infos"><span>2019</span><span>312 000 km</span><span>Hybride</span><span>Automatique</span><span>BP-137-YC</span></div>
+      <div class="prix-ligne"><span>Achat <b>7 200 €</b></span><span>Frais <b>947,10 €</b></span><span>Vente <b>11 500 €</b></span><span>Marge <b class="marge-pos">3 352,90 €</b></span><span>En stock depuis <b>6 j</b></span></div>
+    </div><div class="client vehicule v-en-vente" data-id="vtest6">
+      <div><span class="titre" data-action="ouvrirV">Peugeot 208 1.2 PureTech 100 Allure</span> <span class="badge s-en-vente">En vente</span></div>
+      <div class="actions">
+        <button class="btn-interesses" data-action="interesses" title="Acheteurs qui cherchent ce type de véhicule"><svg class="ic" aria-hidden="true"><use href="#i-user-search"></use></svg> 2 acheteurs</button>
+        <a class="lien-annonce" target="_blank" rel="noopener" title="Ouvrir l'annonce"><svg class="ic" aria-hidden="true"><use href="#i-external-link"></use></svg> Annonce</a>
+        <button class="btn" data-action="ouvrirV" aria-label="Modifier la fiche véhicule" title="Ouvrir la fiche"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <div class="infos"><span>2020</span><span>61 000 km</span><span>Essence</span><span>Manuelle</span><span>GV-322-XA</span></div>
+      <div class="prix-ligne"><span>Achat <b>6 800 €</b></span><span>Frais <b>329 €</b></span><span>Vente <b>8 900 €</b></span><span>Marge <b class="marge-pos">1 771 €</b></span><span>En stock depuis <b>9 j</b></span></div>
+    </div><div class="client vehicule v-en-vente" data-id="vtest3">
+      <div><span class="titre" data-action="ouvrirV">Mercedes Classe E 300 de Hybride rechargeable</span> <span class="badge s-en-vente">En vente</span> <span class="badge b-prov">Ex-taxi</span></div>
+      <div class="actions">
+        <button class="btn-interesses" data-action="interesses" title="Acheteurs qui cherchent ce type de véhicule"><svg class="ic" aria-hidden="true"><use href="#i-user-search"></use></svg> 1 acheteur</button>
+        <a class="lien-annonce" target="_blank" rel="noopener" title="Ouvrir l'annonce"><svg class="ic" aria-hidden="true"><use href="#i-external-link"></use></svg> Annonce</a>
+        <button class="btn" data-action="ouvrirV" aria-label="Modifier la fiche véhicule" title="Ouvrir la fiche"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <div class="infos"><span>2021</span><span>198 000 km</span><span>Hybride rechargeable</span><span>Automatique</span><span>DW-211-XA</span></div>
+      <div class="prix-ligne"><span>Achat <b>15 500 €</b></span><span>Frais <b>820 €</b></span><span>Vente <b>21 900 €</b></span><span>Marge <b class="marge-pos">5 580 €</b></span><span>En stock depuis <b>12 j</b></span></div>
+    </div><div class="client vehicule v-en-vente" data-id="vtest9">
+      <div><span class="titre" data-action="ouvrirV">Peugeot 5008 1.5 BlueHDi 130 GT Line EAT8</span> <span class="badge s-en-vente">En vente</span> <span class="badge b-prov">Flotte / société</span></div>
+      <div class="actions">
+        <button class="btn-interesses" data-action="interesses" title="Acheteurs qui cherchent ce type de véhicule"><svg class="ic" aria-hidden="true"><use href="#i-user-search"></use></svg> 1 acheteur</button>
+        <a class="lien-annonce" target="_blank" rel="noopener" title="Ouvrir l'annonce"><svg class="ic" aria-hidden="true"><use href="#i-external-link"></use></svg> Annonce</a>
+        <button class="btn" data-action="ouvrirV" aria-label="Modifier la fiche véhicule" title="Ouvrir la fiche"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <div class="infos"><span>2019</span><span>104 000 km</span><span>Diesel</span><span>Automatique</span><span>KT-433-XA</span></div>
+      <div class="prix-ligne"><span>Achat <b>17 600 €</b></span><span>Frais <b>639 €</b></span><span>Vente <b>22 500 €</b></span><span>Marge <b class="marge-pos">4 261 €</b></span><span>En stock depuis <b>17 j</b></span></div>
+    </div><div class="client vehicule v-en-vente" data-id="vtest0">
+      <div><span class="titre" data-action="ouvrirV">Toyota Corolla 1.8 Hybride Design</span> <span class="badge s-en-vente">En vente</span> <span class="badge b-prov">Ex-taxi</span></div>
+      <div class="actions">
+        <button class="btn-interesses" data-action="interesses" title="Acheteurs qui cherchent ce type de véhicule"><svg class="ic" aria-hidden="true"><use href="#i-user-search"></use></svg> 1 acheteur</button>
+        <a class="lien-annonce" target="_blank" rel="noopener" title="Ouvrir l'annonce"><svg class="ic" aria-hidden="true"><use href="#i-external-link"></use></svg> Annonce</a>
+        <button class="btn" data-action="ouvrirV" aria-label="Modifier la fiche véhicule" title="Ouvrir la fiche"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <div class="infos"><span>2020</span><span>248 000 km</span><span>Hybride</span><span>Automatique</span><span>AL-100-XA</span></div>
+      <div class="prix-ligne"><span>Achat <b>9 500 €</b></span><span>Frais <b>950 €</b></span><span>Vente <b>13 900 €</b></span><span>Marge <b class="marge-pos">3 450 €</b></span><span>En stock depuis <b>21 j</b></span></div>
+    </div><div class="client vehicule v-en-vente" data-id="vtest2">
+      <div><span class="titre" data-action="ouvrirV">Skoda Octavia 2.0 TDI 150 Style DSG</span> <span class="badge s-en-vente">En vente</span> <span class="badge b-prov">Ex-taxi</span></div>
+      <div class="actions">
+        <button class="btn-interesses" data-action="interesses" title="Acheteurs qui cherchent ce type de véhicule"><svg class="ic" aria-hidden="true"><use href="#i-user-search"></use></svg> 1 acheteur</button>
+        <a class="lien-annonce" target="_blank" rel="noopener" title="Ouvrir l'annonce"><svg class="ic" aria-hidden="true"><use href="#i-external-link"></use></svg> Annonce</a>
+        <button class="btn" data-action="ouvrirV" aria-label="Modifier la fiche véhicule" title="Ouvrir la fiche"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <div class="infos"><span>2019</span><span>285 000 km</span><span>Diesel</span><span>Automatique</span><span>CS-174-ZB</span></div>
+      <div class="prix-ligne"><span>Achat <b>6 300 €</b></span><span>Frais <b>619 €</b></span><span>Vente <b>9 900 €</b></span><span>Marge <b class="marge-pos">2 981 €</b></span><span>En stock depuis <b>34 j</b></span></div>
+    </div><div class="client vehicule v-en-vente" data-id="vtest7">
+      <div><span class="titre" data-action="ouvrirV">Renault Clio IV 1.5 dCi 90 Intens</span> <span class="badge s-en-vente">En vente</span></div>
+      <div class="actions">
+        <button class="btn-interesses" data-action="interesses" title="Acheteurs qui cherchent ce type de véhicule"><svg class="ic" aria-hidden="true"><use href="#i-user-search"></use></svg> 2 acheteurs</button>
+        <a class="lien-annonce" target="_blank" rel="noopener" title="Ouvrir l'annonce"><svg class="ic" aria-hidden="true"><use href="#i-external-link"></use></svg> Annonce</a>
+        <button class="btn" data-action="ouvrirV" aria-label="Modifier la fiche véhicule" title="Ouvrir la fiche"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <div class="infos"><span>2018</span><span>98 000 km</span><span>Diesel</span><span>Manuelle</span><span>HM-359-YC</span></div>
+      <div class="prix-ligne"><span>Achat <b>5 900 €</b></span><span>Frais <b>550 €</b></span><span>Vente <b>8 500 €</b></span><span>Marge <b class="marge-pos">2 050 €</b></span><span>En stock depuis <b>46 j</b></span></div>
+    </div><div class="client vehicule v-reserve" data-id="vtest5">
+      <div><span class="titre" data-action="ouvrirV">Toyota C-HR 1.8 Hybride Distinctive</span> <span class="badge s-reserve">Réservé</span> <span class="badge b-prov">Ex-VTC</span></div>
+      <div class="actions">
+        <button class="btn-interesses" data-action="interesses" title="Acheteurs qui cherchent ce type de véhicule"><svg class="ic" aria-hidden="true"><use href="#i-user-search"></use></svg> 2 acheteurs</button>
+        
+        <button class="btn" data-action="ouvrirV" aria-label="Modifier la fiche véhicule" title="Ouvrir la fiche"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+      </div>
+      <div class="infos"><span>2020</span><span>142 000 km</span><span>Hybride</span><span>Automatique</span><span>FR-285-ZB</span></div>
+      <div class="prix-ligne"><span>Achat <b>12 400 €</b></span><span>Frais <b>300 €</b></span><span>Vente <b>16 900 €</b></span><span>Marge <b class="marge-pos">4 200 €</b></span><span>En stock depuis <b>15 j</b></span></div>
+    </div></div>
+  </section>
+  
+  
+</main></body></html>

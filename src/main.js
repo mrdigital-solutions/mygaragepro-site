@@ -43,19 +43,33 @@ if ('IntersectionObserver' in window && actions) {
 } else html.classList.add('cta-visible');
 
 /* Captures : clic ou Entrée = ouverture en grand */
+const dimensionner = new ResizeObserver(entries => {
+  for (const {target, contentRect} of entries) {
+    const cadre = target.querySelector('iframe');
+    cadre.style.transform = 'scale(' + contentRect.width / Number(cadre.width) + ')';
+  }
+});
+document.querySelectorAll('.apercu').forEach(el => dimensionner.observe(el));
 function ouvrir(cible) {
+  const extrait = $('.apercu', cible);
   const img = $('img', cible);
   const f = document.createElement('div');
   f.className = 'agrandi' + (cible.classList.contains('tel') ? ' mobile' : '');
   f.setAttribute('role', 'dialog');
   f.setAttribute('aria-modal', 'true');
-  f.setAttribute('aria-label', img.alt || 'Capture');
+  f.setAttribute('aria-label', img?.alt || cible.getAttribute('aria-label'));
   f.innerHTML = '<button type="button" aria-label="Fermer">×</button>';
-  const g = new Image();
-  g.src = cible.dataset.grand || img.currentSrc || img.src;
-  g.alt = img.alt;
+  const g = extrait ? extrait.cloneNode(true) : new Image();
+  if (extrait) {
+    g.querySelector('iframe').loading = 'eager';
+    dimensionner.observe(g);
+  } else {
+    g.src = cible.dataset.grand || img.currentSrc || img.src;
+    g.alt = img.alt;
+  }
   f.appendChild(g);
   const fermer = () => {
+    if (extrait) dimensionner.unobserve(g);
     f.classList.remove('ouvert');
     document.removeEventListener('keydown', clavier);
     window.__lenis?.start();

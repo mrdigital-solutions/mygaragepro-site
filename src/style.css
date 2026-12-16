@@ -329,3 +329,13 @@ details p { color: var(--gris); margin: 12px 0 2px; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .capture-zoom:hover, .carte:hover, .tarif:hover, .etape:hover { transform: none; }
 }
+
+/* Extraits figés de la démo. Le conteneur conserve le format de l’écran. */
+.apercu {position:relative;width:100%;aspect-ratio:var(--largeur)/var(--hauteur);overflow:hidden;background:#f3f6fa;pointer-events:none}
+.apercu iframe {position:absolute;inset:0;border:0;max-width:none;transform-origin:top left;pointer-events:none}
+.agrandi .apercu {width:min(100%,1400px,calc((100vh - 60px) * var(--largeur) / var(--hauteur)));border-radius:14px;box-shadow:0 24px 60px #0006}
+.agrandi.mobile .apercu {width:min(100%,calc((100dvh - 100px) * 390 / 844));border-radius:22px;outline:6px solid #101828}
+.agrandi button {z-index:1;background:#233852}
+.capture-zoom:focus-visible {outline:3px solid #0d9488;outline-offset:5px}
+@media(max-width:899px){.sync-ordi{width:100%}.sync-visuel{overflow:clip;overflow-clip-margin:12px}}
+@media(min-width:1024px){.ecran-ordi{width:min(660px,94%)}.ecran-tel{width:clamp(170px,16vw,220px)}}
