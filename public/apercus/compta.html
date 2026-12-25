@@ -34,9 +34,9 @@
     <div class="chiffre t-vert"><b>1 · 9 200 €</b><span>ventes · TTC après avoirs</span></div>
     <div class="chiffre t-bleu"><b>5 · 52 800 €</b><span>véhicules achetés</span></div>
     <div class="chiffre t-orange"><b>3 668 €</b><span>frais (préparation, pièces…)</span></div>
-    <div class="chiffre t-or"><b class="marge-pos">2 120 €</b><span>marge sur les véhicules vendus</span></div>
+    <div class="chiffre t-or"><b class="marge-pos">1 736,67 €</b><span>marge sur les véhicules vendus, après TVA</span></div>
     <div class="chiffre t-violet"><b>1 424 €</b><span>notes de frais (loyer, essence, repas…)</span></div>
-    <div class="chiffre t-or"><b class="marge-pos">696 €</b><span>reste après notes de frais (avant impôts)</span></div>
+    <div class="chiffre t-or"><b class="marge-pos">313 €</b><span>reste après TVA et notes de frais (avant impôts)</span></div>
     <div class="chiffre t-or"><b>383 €</b><span>TVA estimée sur les ventes</span></div></div>
     <div class="jour">
       <div class="section-jour t-or" id="comptaManques"><h3><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"></use></svg> À réunir pour le comptable <span class="nb">6</span></h3>
@@ -45,13 +45,13 @@
         <h3><svg class="ic" aria-hidden="true"><use href="#i-badge-euro"></use></svg> Ventes <span class="nb" id="nbVentesC">1</span></h3>
         <p class="aide">Cliquez sur une ligne pour ouvrir la fiche du véhicule.</p>
         <div class="tableau-police" id="comptaVentes"><div class="doc police"><table class="operations">
-    <tbody><tr class="colonnes"><th>Date</th><th>Facture</th><th>Véhicule</th><th>Immat.</th><th>Acheteur</th><th>Règlement</th><th>Prix de vente TTC</th><th>Prix d’achat</th><th>Frais (atelier + déplacements)</th><th>Marge</th><th>Régime TVA</th><th>TVA estimée</th></tr>
+    <tbody><tr class="colonnes"><th>Date</th><th>Facture</th><th>Véhicule</th><th>Immat.</th><th>Acheteur</th><th>Règlement</th><th>Prix de vente TTC</th><th>Prix d’achat</th><th>Frais (atelier + déplacements)</th><th>Marge après TVA</th><th>Régime TVA</th><th>TVA estimée</th></tr>
     <tr data-ouvrir-v="vtest10" style="cursor:pointer" class="operation">
       <td data-libelle="Date">13 déc. 2026</td><td data-libelle="Facture"><span class="manque">à éditer</span></td><td data-libelle="Véhicule">Dacia Sandero Stepway 0.9 TCe 90</td><td data-libelle="Immat.">AL-470-YC</td>
       <td data-libelle="Acheteur">BENALI Sarah</td><td data-libelle="Règlement">Virement</td><td class="droite" data-libelle="Prix de vente TTC">9 200,00 €</td><td class="droite" data-libelle="Prix d’achat">6 900,00 €</td>
-      <td class="droite" data-libelle="Frais (atelier + déplacements)">180,00 €</td><td class="droite marge-pos" data-libelle="Marge">2 120,00 €</td><td data-libelle="Régime TVA">Marge</td><td class="droite" data-libelle="TVA estimée">383,33 €</td></tr>
+      <td class="droite" data-libelle="Frais (atelier + déplacements)">180,00 €</td><td class="droite marge-pos" data-libelle="Marge après TVA">1 736,67 €</td><td data-libelle="Régime TVA">Marge</td><td class="droite" data-libelle="TVA estimée">383,33 €</td></tr>
     <tr class="total operation"><td colspan="6" data-libelle="">Total avant avoirs</td><td class="droite" data-libelle="Prix de vente TTC">9 200,00 €</td><td class="droite" data-libelle="Prix d’achat">6 900,00 €</td>
-      <td class="droite" data-libelle="Frais (atelier + déplacements)">180,00 €</td><td class="droite" data-libelle="Marge">2 120,00 €</td><td data-libelle="Régime TVA" class="sans-valeur"></td><td class="droite" data-libelle="TVA estimée">383,33 €</td></tr>
+      <td class="droite" data-libelle="Frais (atelier + déplacements)">180,00 €</td><td class="droite" data-libelle="Marge après TVA">1 736,67 €</td><td data-libelle="Régime TVA" class="sans-valeur"></td><td class="droite" data-libelle="TVA estimée">383,33 €</td></tr>
   </tbody></table></div></div>
       </div>
       <div class="section-jour t-bleu">
@@ -147,7 +147,7 @@
         <div class="tableau-police" id="comptaPaiements"><div class="doc police"><table class="operations"><tbody><tr class="colonnes"><th>Mode</th><th>Encaissé (ventes)</th><th>Payé (achats de véhicules et notes de frais)</th></tr>
     <tr class="operation"><td data-libelle="Mode">Virement</td><td class="droite" data-libelle="Encaissé (ventes)">9 200,00 €</td><td class="droite" data-libelle="Payé (achats de véhicules et notes de frais)">54 000,00 €</td></tr><tr class="operation"><td data-libelle="Mode">Carte de la société</td><td class="droite" data-libelle="Encaissé (ventes)">0,00 €</td><td class="droite" data-libelle="Payé (achats de véhicules et notes de frais)">97,10 €</td></tr><tr class="operation"><td data-libelle="Mode">Payé personnellement</td><td class="droite" data-libelle="Encaissé (ventes)">0,00 €</td><td class="droite" data-libelle="Payé (achats de véhicules et notes de frais)">83,50 €</td></tr><tr class="operation"><td data-libelle="Mode">Espèces (caisse)</td><td class="droite" data-libelle="Encaissé (ventes)">0,00 €</td><td class="droite" data-libelle="Payé (achats de véhicules et notes de frais)">42,90 €</td></tr></tbody></table></div></div>
       </div>
-      <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"></use></svg> La TVA indiquée est une estimation (TVA sur la marge : 20/120 de la différence entre prix de vente et prix d’achat, véhicule par véhicule ; frais non inclus). Les chiffres sont à vérifier et à déclarer par votre expert-comptable.</p>
+      <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"></use></svg> La TVA indiquée est une estimation (TVA sur la marge : 20/120 de la différence entre prix de vente et prix d’achat, véhicule par véhicule ; frais non inclus ; pas de TVA en franchise en base). Les marges sont affichées après cette TVA. Les chiffres sont à vérifier et à déclarer par votre expert-comptable.</p>
     </div>
   </section>
 </main></body></html>
